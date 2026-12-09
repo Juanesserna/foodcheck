@@ -332,6 +332,11 @@ EXCLUDED_TERMS = (
     "marmalade", "chutney", "seasoning", "mix", "spray", "gravy", "substitute", "flavoring",
     "flavor", "dough", "pesto", "liqueur", "rum", "mustard", "cereal", "gelatin", "jell-o",
     "starch", "shortening",
+    # Animales que no están en el vocabulario: si se ignoraran, la receta parecería vegetariana
+    "turkey", "lamb", "veal", "duck", "venison", "rabbit", "goose", "crab", "crabmeat",
+    "lobster", "clam", "clams", "oysters", "mussels", "scallops", "squid", "anchovy",
+    "anchovies", "pepperoni", "salami", "prosciutto", "franks", "meatballs", "meat sauce",
+    "with meat", "tartar sauce",
     # Frases específicas
     "fish sauce", "steak sauce", "chili-garlic sauce", "coconut milk", "almond milk",
     "cream of coconut", "cream of tartar", "ice cream", "apple juice", "pepper sauce",

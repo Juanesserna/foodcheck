@@ -19,7 +19,7 @@ def _whole_words(phrase: str) -> re.Pattern:
     return re.compile(rf"(?<![a-z]){re.escape(phrase)}(?![a-z])")
 
 
-def _build_rules() -> list[tuple[re.Pattern, str]]:
+def _build_rules() -> list[tuple[str, re.Pattern, str]]:
     """Une vocabulario, despensa y sinónimos en reglas de la frase más larga a la más corta."""
     results: dict[str, str] = {name: name for name in config.VOCABULARY}
     results.update({name: PANTRY_MARK for name in config.PANTRY})
@@ -27,7 +27,7 @@ def _build_rules() -> list[tuple[re.Pattern, str]]:
         results[variant] = PANTRY_MARK if target in config.PANTRY else target
     # El orden importa: "ground beef" debe revisarse antes que "beef".
     phrases = sorted(results, key=lambda phrase: (-len(phrase), phrase))
-    return [(_whole_words(phrase), results[phrase]) for phrase in phrases]
+    return [(phrase, _whole_words(phrase), results[phrase]) for phrase in phrases]
 
 
 _RULES = _build_rules()
@@ -43,10 +43,16 @@ def normalize_ingredient(text: str) -> str | None:
     cleaned = " ".join(text.lower().split())
     if any(pattern.search(cleaned) for pattern in _EXCLUDED):
         return None
-    for pattern, result in _RULES:
-        if pattern.search(cleaned):
+    matches = [(phrase, result) for phrase, pattern, result in _RULES if pattern.search(cleaned)]
+    if not matches:
+        return None
+    longest_phrase, longest_result = matches[0]
+    for phrase, result in matches:
+        # La carne gana aunque haya una frase más larga ("tuna in olive oil" es atún),
+        # salvo que esa frase la contenga ("hamburger buns" es pan).
+        if result in config.MEAT_INGREDIENTS and phrase not in longest_phrase:
             return result
-    return None
+    return longest_result
 
 
 def is_pantry(text: str) -> bool:

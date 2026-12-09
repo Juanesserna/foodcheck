@@ -69,6 +69,25 @@ def test_avoids_false_positives(text, expected):
     assert normalize_ingredient(text) == expected
 
 
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("tuna in vegetable oil", "tuna"),
+        ("tuna in olive oil", "tuna"),
+        ("pepper bacon", "bacon"),
+        ("apple-smoked bacon", "bacon"),
+        ("honey-baked ham", "ham"),
+        ("pork and beans", "pork"),
+        # Animales fuera del vocabulario: la receta se descarta
+        ("honey roasted turkey breast", None),
+        ("anchovies packed in oil", None),
+        ("spaghetti sauce with meat", None),
+    ],
+)
+def test_meat_is_never_hidden(text, expected):
+    assert normalize_ingredient(text) == expected
+
+
 def test_is_pantry():
     assert is_pantry("olive oil")
     assert not is_pantry("tomato")
