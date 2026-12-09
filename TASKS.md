@@ -239,7 +239,8 @@
 
 ### T-19 — Revisar el tamaño del catálogo
 
-- [ ] **Objetivo:** asegurar que haya suficientes recetas para recomendar.
+- [x] **Objetivo:** asegurar que haya suficientes recetas para recomendar.
+- **Evidencia:** el CSV tiene **17 889 recetas** (mínimo: 1 000). No hizo falta ampliar `SYNONYMS` ni la despensa.
 - **Resultado esperado:**
   - El CSV tiene **al menos 1 000 recetas**.
   - Si tiene menos, se amplía `SYNONYMS` (y se repiten T-12 y T-18) y el cambio se registra en `PLAN.md` §16.
