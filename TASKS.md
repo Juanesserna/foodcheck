@@ -252,7 +252,8 @@
 
 ### T-20 — Mini-dataset de prueba (`tests/conftest.py`)
 
-- [ ] **Objetivo:** tener datos pequeños y controlados para las pruebas del recomendador.
+- [x] **Objetivo:** tener datos pequeños y controlados para las pruebas del recomendador.
+- **Evidencia:** el fixture `recipes` de `tests/conftest.py` devuelve 7 recetas ficticias con las mismas columnas que `recipes_clean.csv` y cubre los 6 casos.
 - **Resultado esperado:**
   - Un *fixture* de pytest devuelve un DataFrame de 6 a 8 recetas ficticias con el mismo formato que `recipes_clean.csv`.
   - Esas recetas cubren estos casos: preparable ya, 1 faltante, 2 faltantes, 3 faltantes, con carne y con despensa.
