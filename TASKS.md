@@ -205,7 +205,8 @@
 
 ### T-16 — Etiquetas de "tipo de perfil" (`profiles.py`, parte 2)
 
-- [ ] **Objetivo:** asignar a cada receta las etiquetas que se muestran en la tarjeta.
+- [x] **Objetivo:** asignar a cada receta las etiquetas que se muestran en la tarjeta.
+- **Evidencia:** etiquetas por puntaje ≥ 0.7, "Vegetariano" y "Balanceado" por defecto, verificadas con datos de ejemplo. `get_profile_score` devuelve `None` en Balanceado y Vegetariano, que no tienen puntaje propio.
 - **Resultado esperado:**
   - Cada receta recibe una etiqueta por cada puntaje ≥ 0.7.
   - Recibe "Vegetariano" si `is_vegetarian` es verdadero.
