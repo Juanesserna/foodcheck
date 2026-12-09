@@ -272,7 +272,8 @@
 
 ### T-22 — Vectorización de recetas (`RecipeRecommender.fit`)
 
-- [ ] **Objetivo:** convertir cada receta en un vector de 0 y 1.
+- [x] **Objetivo:** convertir cada receta en un vector de 0 y 1.
+- **Evidencia:** con el dataset real, R tiene forma (17889 × 71) y cada fila suma el número de ingredientes de su receta.
 - **Resultado esperado:** después de `fit(df)`, la matriz R tiene forma (número de recetas × 71) y cada fila suma el número de ingredientes de su receta.
 - **Requisito relacionado:** RF-07, RF-08 · PLAN §6 Módulo 6.
 - **Depende de:** T-20
