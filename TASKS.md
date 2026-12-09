@@ -262,7 +262,8 @@
 
 ### T-21 — Carga del CSV procesado (`recommender.py`, `load_recipes`)
 
-- [ ] **Objetivo:** leer `recipes_clean.csv` y dejar las columnas en sus tipos correctos.
+- [x] **Objetivo:** leer `recipes_clean.csv` y dejar las columnas en sus tipos correctos.
+- **Evidencia:** `load_recipes()` carga 17 889 recetas con `ingredients`, `steps` y `profile_labels` como listas; con un archivo inexistente lanza el mensaje de §18.
 - **Resultado esperado:**
   - `load_recipes()` devuelve un DataFrame cuyas columnas `ingredients`, `steps` y `profile_labels` son listas.
   - Si el archivo no existe, lanza un error con el mensaje "Falta el dataset procesado. Ejecuta `python scripts/build_dataset.py`."
