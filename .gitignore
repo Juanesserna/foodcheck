@@ -1,0 +1,12 @@
+# Entorno virtual y caché de Python
+venv/
+__pycache__/
+.pytest_cache/
+
+# Dataset crudo y pesos del modelo (no se suben)
+data/raw/
+models/*.pt
+
+# Credenciales
+kaggle.json
+.env
