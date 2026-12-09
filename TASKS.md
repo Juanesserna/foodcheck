@@ -118,7 +118,9 @@
 
 ### T-09 — Preparar el modelo YOLO-World (`scripts/prepare_model.py`)
 
-- [ ] **Objetivo:** generar un modelo que ya conoce los 71 ingredientes y no necesita internet.
+- [x] **Objetivo:** generar un modelo que ya conoce los 71 ingredientes y no necesita internet.
+- **Evidencia:** `python scripts/prepare_model.py` creó `models/foodcheck_world.pt` (≈ 26 MB). Con la red bloqueada, sus 71 clases son idénticas al vocabulario y una predicción de prueba funciona sin cargar CLIP.
+- **Nota para T-29:** al importarse, `ultralytics` intenta comprobar si hay conexión (`one.one.one.one`, `dns.google`). El detector debe definir `YOLO_OFFLINE=True` antes de importarlo (RNF-02).
 - **Resultado esperado:**
   - Ejecutar `python scripts/prepare_model.py` crea `models/foodcheck_world.pt`.
   - Al cargar ese archivo **sin internet**, sus clases son exactamente las 71 del vocabulario.
