@@ -59,7 +59,8 @@
 
 ### T-04 — Fijar versiones en `requirements.txt`
 
-- [ ] **Objetivo:** que cualquier integrante pueda reproducir el entorno.
+- [x] **Objetivo:** que cualquier integrante pueda reproducir el entorno.
+- **Evidencia:** `pip install -r requirements.txt` en un entorno limpio termina sin errores; `pip check` correcto y los imports funcionan.
 - **Resultado esperado:**
   - `requirements.txt` lista las dependencias directas con versión fija.
   - Instalar con `pip install -r requirements.txt` en un entorno limpio no da errores.
