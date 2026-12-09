@@ -185,7 +185,8 @@
 
 ### T-14 — Normalización y filtros (`build_dataset.py`, parte 2)
 
-- [ ] **Objetivo:** dejar solo las recetas que usan el vocabulario y cumplen RN-04.
+- [x] **Objetivo:** dejar solo las recetas que usan el vocabulario y cumplen RN-04.
+- **Evidencia:** con el dataset real quedan 17 889 recetas (11 614 vegetarianas); descartes por motivo más conservadas suman 231 637. Todas cumplen los filtros de RN-04. La revisión destapó carnes ocultas por la normalización (p. ej. `tuna in olive oil` → despensa), ya corregidas con pruebas.
 - **Resultado esperado:**
   - Cada receta tiene su lista de ingredientes canónicos, sin la despensa.
   - Se descartan las recetas con algún ingrediente desconocido o que no cumplen los filtros de RN-04 (2–12 ingredientes, 1–180 min, 1–3000 kcal, datos completos y sin nombres duplicados).

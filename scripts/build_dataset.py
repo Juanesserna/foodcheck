@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import pandas as pd  # noqa: E402
 
 from foodcheck import config  # noqa: E402
+from foodcheck.ingredients import PANTRY_MARK, normalize_ingredient  # noqa: E402
 
 REQUIRED_COLUMNS = ("name", "id", "minutes", "tags", "nutrition", "steps", "ingredients")
 LIST_COLUMNS = ("ingredients", "steps", "tags")
@@ -69,6 +70,68 @@ def parse_nutrition(df: pd.DataFrame) -> pd.DataFrame:
     return pd.concat([df.drop(columns="nutrition"), nutrients], axis=1)
 
 
+def normalize_recipe_ingredients(df: pd.DataFrame) -> pd.DataFrame:
+    """Convierte los ingredientes de cada receta a nombres canónicos, sin la despensa.
+
+    Las recetas con algún ingrediente desconocido quedan marcadas con None.
+    """
+    # Hay millones de menciones pero pocos textos distintos: cada uno se normaliza una vez.
+    texts = df["ingredients"].explode().dropna().unique()
+    mapping = {text: normalize_ingredient(text) for text in texts}
+
+    def convert(texts: list) -> list | None:
+        names = [mapping[text] for text in texts]
+        if not names or None in names:
+            return None
+        # dict.fromkeys quita repetidos y conserva el orden original.
+        return list(dict.fromkeys(name for name in names if name != PANTRY_MARK))
+
+    return df.assign(ingredients=df["ingredients"].map(convert))
+
+
+def apply_filters(df: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, int]]:
+    """Aplica los filtros de RN-04 y cuenta cuántas recetas descarta cada uno.
+
+    Los filtros se aplican en orden: cada receta se cuenta en el primero que incumple.
+    """
+    discarded: dict[str, int] = {}
+
+    def keep(data: pd.DataFrame, mask: pd.Series, reason: str) -> pd.DataFrame:
+        discarded[reason] = int((~mask).sum())
+        return data[mask]
+
+    df = keep(df, df["ingredients"].notna(), "algún ingrediente fuera del vocabulario")
+    df = keep(
+        df,
+        df["ingredients"].str.len().between(config.MIN_INGREDIENTS, config.MAX_INGREDIENTS),
+        f"menos de {config.MIN_INGREDIENTS} o más de {config.MAX_INGREDIENTS} ingredientes",
+    )
+    # Food.com trae nombres con espacios dobles; se limpian para detectar duplicados.
+    df = df.assign(name=df["name"].fillna("").str.split().str.join(" "))
+    df = keep(df, df["name"] != "", "sin nombre")
+    df = keep(df, df["steps"].str.len() > 0, "sin pasos")
+    nutrients = df[list(NUTRITION_COLUMNS)]
+    df = keep(df, nutrients.notna().all(axis=1) & (nutrients >= 0).all(axis=1), "nutrición inválida")
+    df = keep(
+        df,
+        df["minutes"].between(config.MIN_MINUTES, config.MAX_MINUTES),
+        f"tiempo fuera de {config.MIN_MINUTES}-{config.MAX_MINUTES} minutos",
+    )
+    df = keep(
+        df,
+        df["calories"].between(config.MIN_CALORIES, config.MAX_CALORIES),
+        f"calorías fuera de {config.MIN_CALORIES}-{config.MAX_CALORIES} kcal",
+    )
+    df = keep(df, ~df["name"].duplicated(), "nombre duplicado")
+    return df.reset_index(drop=True), discarded
+
+
+def add_vegetarian_flag(df: pd.DataFrame) -> pd.DataFrame:
+    """Marca como vegetarianas las recetas sin carnes ni pescados."""
+    is_vegetarian = df["ingredients"].map(config.MEAT_INGREDIENTS.isdisjoint)
+    return df.assign(is_vegetarian=is_vegetarian.astype(bool))
+
+
 def main() -> None:
     """Ejecuta la construcción del dataset e informa el avance en consola."""
     try:
@@ -76,7 +139,13 @@ def main() -> None:
     except DatasetError as error:
         print(error)
         sys.exit(1)
-    print(f"Recetas leídas: {len(df)}")
+    total = len(df)
+    df, discarded = apply_filters(normalize_recipe_ingredients(df))
+    df = add_vegetarian_flag(df)
+    print(f"Recetas leídas: {total}")
+    for reason, count in discarded.items():
+        print(f"  Descartadas ({reason}): {count}")
+    print(f"Recetas conservadas: {len(df)}")
 
 
 if __name__ == "__main__":
