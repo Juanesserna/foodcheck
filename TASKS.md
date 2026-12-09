@@ -69,7 +69,8 @@
 
 ### T-05 — Configuración general (`config.py`, parte 1)
 
-- [ ] **Objetivo:** centralizar rutas, límites, umbrales y perfiles.
+- [x] **Objetivo:** centralizar rutas, límites, umbrales y perfiles.
+- **Evidencia:** `from foodcheck import config` funciona; `config.PROFILES` tiene los 6 nombres.
 - **Resultado esperado:** `foodcheck/config.py` define:
   - Rutas al CSV procesado y al modelo.
   - `MAX_IMAGE_MB = 10` y `ALLOWED_EXTENSIONS`.
