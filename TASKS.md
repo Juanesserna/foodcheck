@@ -48,7 +48,8 @@
 
 ### T-03 — Crear el entorno virtual e instalar dependencias
 
-- [ ] **Objetivo:** instalar las librerías aprobadas y confirmar que funcionan en Python 3.14.
+- [x] **Objetivo:** instalar las librerías aprobadas y confirmar que funcionan en Python 3.14.
+- **Evidencia (Python 3.14.8):** los imports se ejecutan sin errores y `pip check` responde "No broken requirements found". Versiones: torch 2.15.0+cpu, ultralytics 8.4.231, streamlit 1.68.0, pandas 3.1.2, numpy 2.5.5, scikit-learn 1.10.0, pillow 13.0.0, pytest 9.2.0. No fue necesario usar 3.12.
 - **Resultado esperado:**
   - Existe `venv/`.
   - `python -c "import torch, ultralytics, streamlit, pandas, sklearn, PIL, pytest"` se ejecuta sin errores.
