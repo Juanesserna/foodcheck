@@ -197,7 +197,8 @@
 
 ### T-15 — Puntajes de perfil (`profiles.py`, parte 1)
 
-- [ ] **Objetivo:** calcular los puntajes de cada perfil con percentiles.
+- [x] **Objetivo:** calcular los puntajes de cada perfil con percentiles.
+- **Evidencia:** con 4 recetas de ejemplo, las 4 columnas `score_*` dan los valores calculados a mano según RN-06 y quedan entre 0 y 1.
 - **Resultado esperado:** una función agrega al DataFrame las columnas `score_healthy`, `score_high_protein`, `score_low_calorie` y `score_indulgent`. Cada puntaje está entre 0 y 1 y sigue las fórmulas de RN-06.
 - **Requisito relacionado:** RN-05, RN-06.
 - **Depende de:** T-05
