@@ -280,7 +280,8 @@
 
 ### T-23 — Faltantes y grupos (`recommend`, parte 1)
 
-- [ ] **Objetivo:** separar las recetas en `ready` (0 faltantes) y `almost` (1–2 faltantes), y excluir las que tienen 3 o más.
+- [x] **Objetivo:** separar las recetas en `ready` (0 faltantes) y `almost` (1–2 faltantes), y excluir las que tienen 3 o más.
+- **Evidencia:** con el mini-dataset y {egg, tomato, onion}: 3 recetas en `ready` (incluida la que usa sal y aceite), 3 en `almost` con sus faltantes, y la de 3 faltantes excluida.
 - **Resultado esperado:**
   - `recommend()` devuelve un `RecommendationResult`.
   - Cada `Recommendation` trae la lista de ingredientes faltantes.

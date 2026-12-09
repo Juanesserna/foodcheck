@@ -5,6 +5,8 @@ una posición por ingrediente del vocabulario (1 si lo usa, 0 si no). El usuario
 representa igual, y así se pueden comparar con operaciones de matrices.
 """
 
+from collections.abc import Iterable
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
@@ -19,6 +21,23 @@ LIST_COLUMNS = ("ingredients", "steps", "profile_labels")
 
 class DatasetNotFoundError(Exception):
     """No existe el CSV procesado."""
+
+
+@dataclass
+class Recommendation:
+    """Un plato recomendado."""
+
+    recipe: dict
+    missing: list[str]
+    group: str  # "ready" (preparable ya) o "almost" (faltan 1 o 2)
+
+
+@dataclass
+class RecommendationResult:
+    """Los dos grupos de platos recomendados."""
+
+    ready: list[Recommendation] = field(default_factory=list)
+    almost: list[Recommendation] = field(default_factory=list)
 
 
 def load_recipes(path: Path = config.PROCESSED_RECIPES_PATH) -> pd.DataFrame:
@@ -51,3 +70,28 @@ class RecipeRecommender:
         """Vectoriza listas de ingredientes. La despensa no está en el vocabulario y se omite."""
         known = [[name for name in names if name in config.VOCABULARY] for names in ingredient_lists]
         return self._binarizer.fit_transform(known)
+
+    def recommend(self, ingredients: Iterable[str]) -> RecommendationResult:
+        """Separa las recetas en "preparables ya" y "faltan 1 o 2 ingredientes"."""
+        if self._matrix is None:
+            raise RuntimeError("Primero hay que llamar a fit().")
+        available = set(ingredients)
+        user = self._vectorize([available])[0]
+        # Multiplicar por (1 - user) cuenta, en cada receta, los ingredientes que no se tienen.
+        missing_count = self._matrix @ (1 - user)
+
+        def build(positions: np.ndarray, group: str) -> list[Recommendation]:
+            results = []
+            for position in positions:
+                recipe = self._recipes.iloc[position].to_dict()
+                missing = [
+                    name
+                    for name in recipe["ingredients"]
+                    if name in config.VOCABULARY and name not in available
+                ]
+                results.append(Recommendation(recipe, missing, group))
+            return results
+
+        ready = np.flatnonzero(missing_count == 0)
+        almost = np.flatnonzero((missing_count >= 1) & (missing_count <= config.MAX_MISSING))
+        return RecommendationResult(build(ready, "ready"), build(almost, "almost"))
