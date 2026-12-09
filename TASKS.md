@@ -87,7 +87,8 @@
 
 ### T-06 — Vocabulario y listas de ingredientes (`config.py`, parte 2)
 
-- [ ] **Objetivo:** definir los ingredientes que el sistema reconoce.
+- [x] **Objetivo:** definir los ingredientes que el sistema reconoce.
+- **Evidencia:** `len(VOCABULARY) == 71` con 71 traducciones distintas; los 11 `MEAT_INGREDIENTS` están en `VOCABULARY`; `PANTRY` tiene 19 términos.
 - **Resultado esperado:** `config.py` define:
   - `VOCABULARY`: 71 entradas inglés → español, según el Anexo A de la especificación.
   - `PANTRY`: la despensa básica.
