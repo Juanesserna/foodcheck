@@ -303,7 +303,8 @@
 
 ### T-25 — Pruebas del recomendador (`tests/test_recommender.py`)
 
-- [ ] **Objetivo:** comprobar la lógica de recomendación con el mini-dataset.
+- [x] **Objetivo:** comprobar la lógica de recomendación con el mini-dataset.
+- **Evidencia:** `pytest tests/test_recommender.py` → 20 passed, con CP-09 a CP-14.
 - **Resultado esperado:** `pytest tests/test_recommender.py` pasa con los casos CP-09 a CP-14:
   - El grupo `ready` es correcto.
   - Los faltantes son correctos.
