@@ -163,7 +163,8 @@
 
 ### T-12 — Pruebas de ingredientes (`tests/test_ingredients.py`)
 
-- [ ] **Objetivo:** comprobar la traducción y la normalización.
+- [x] **Objetivo:** comprobar la traducción y la normalización.
+- **Evidencia:** `pytest tests/test_ingredients.py` → 28 passed. Se agregó `pytest.ini` para que las pruebas encuentren el paquete `foodcheck`.
 - **Resultado esperado:** `pytest tests/test_ingredients.py` pasa con al menos 10 casos, incluidos todos los ejemplos de T-10 y T-11.
 - **Requisito relacionado:** RN-02, RN-03 · PLAN §11.
 - **Depende de:** T-10, T-11
