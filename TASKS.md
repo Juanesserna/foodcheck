@@ -137,7 +137,8 @@
 
 ### T-10 — Traducción de ingredientes (`ingredients.py`)
 
-- [ ] **Objetivo:** convertir nombres canónicos entre inglés y español.
+- [x] **Objetivo:** convertir nombres canónicos entre inglés y español.
+- **Evidencia:** `to_spanish("egg")` y `to_english("huevo")` correctos; ida y vuelta en los 71; un nombre desconocido lanza `ValueError` con mensaje en español.
 - **Resultado esperado:**
   - `to_spanish("egg") == "huevo"` y `to_english("huevo") == "egg"`.
   - Un nombre desconocido produce un error claro.
