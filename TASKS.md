@@ -291,7 +291,8 @@
 
 ### T-24 — Orden por similitud y perfil (`recommend`, parte 2)
 
-- [ ] **Objetivo:** ordenar cada grupo y limitarlo a N platos.
+- [x] **Objetivo:** ordenar cada grupo y limitarlo a N platos.
+- **Evidencia:** con el mini-dataset en los 6 perfiles, `ready` sale ordenado por puntaje y `almost` primero por faltantes; Vegetariano excluye jamón y pollo; con N = 1 sale 1 plato por grupo. Se agregó `rank_score` a `Recommendation`.
 - **Resultado esperado:**
   - `rank_score = 0.7 × similitud coseno + 0.3 × puntaje del perfil`. En Balanceado se usa solo la similitud.
   - El perfil Vegetariano excluye las recetas con carne.
