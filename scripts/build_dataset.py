@@ -16,7 +16,9 @@ import pandas as pd  # noqa: E402
 
 from foodcheck import config  # noqa: E402
 from foodcheck.ingredients import PANTRY_MARK, normalize_ingredient  # noqa: E402
+from foodcheck.profiles import SCORE_COLUMNS, add_profile_labels, add_profile_scores  # noqa: E402
 
+SUMMARY_PATH = config.BASE_DIR / "docs" / "evidencias" / "T-18_resumen_dataset.txt"
 REQUIRED_COLUMNS = ("name", "id", "minutes", "tags", "nutrition", "steps", "ingredients")
 LIST_COLUMNS = ("ingredients", "steps", "tags")
 # Orden en que Food.com guarda los valores dentro de la columna nutrition.
@@ -132,8 +134,47 @@ def add_vegetarian_flag(df: pd.DataFrame) -> pd.DataFrame:
     return df.assign(is_vegetarian=is_vegetarian.astype(bool))
 
 
+def compute_profile_scores(df: pd.DataFrame) -> pd.DataFrame:
+    """Agrega los puntajes y las etiquetas de perfil."""
+    return add_profile_labels(add_profile_scores(df))
+
+
+def save_processed(df: pd.DataFrame, path: Path = config.PROCESSED_RECIPES_PATH) -> None:
+    """Guarda el CSV limpio. Las listas se escriben como texto separado por "|"."""
+    columns = [
+        "id",
+        "name",
+        "minutes",
+        "ingredients",
+        "steps",
+        *NUTRITION_COLUMNS,
+        "is_vegetarian",
+        *SCORE_COLUMNS.values(),
+        "profile_labels",
+    ]
+
+    def join(items: list) -> str:
+        # Un "|" dentro de un texto partiría la lista en dos al volver a leerla.
+        return "|".join(str(item).replace("|", " ") for item in items)
+
+    output = df[columns].assign(
+        **{column: df[column].map(join) for column in ("ingredients", "steps", "profile_labels")}
+    )
+    path.parent.mkdir(parents=True, exist_ok=True)
+    output.to_csv(path, index=False, encoding="utf-8")
+
+
+def build_summary(total: int, discarded: dict[str, int], kept: int) -> str:
+    """Arma el resumen de recetas leídas, descartadas y conservadas."""
+    lines = [f"Recetas leídas: {total}"]
+    lines += [f"  Descartadas ({reason}): {count}" for reason, count in discarded.items()]
+    lines.append(f"Total descartadas: {sum(discarded.values())}")
+    lines.append(f"Recetas conservadas: {kept}")
+    return "\n".join(lines)
+
+
 def main() -> None:
-    """Ejecuta la construcción del dataset e informa el avance en consola."""
+    """Construye el dataset procesado, muestra el resumen y lo guarda como evidencia."""
     try:
         df = parse_nutrition(load_raw())
     except DatasetError as error:
@@ -141,11 +182,14 @@ def main() -> None:
         sys.exit(1)
     total = len(df)
     df, discarded = apply_filters(normalize_recipe_ingredients(df))
-    df = add_vegetarian_flag(df)
-    print(f"Recetas leídas: {total}")
-    for reason, count in discarded.items():
-        print(f"  Descartadas ({reason}): {count}")
-    print(f"Recetas conservadas: {len(df)}")
+    df = compute_profile_scores(add_vegetarian_flag(df))
+    save_processed(df)
+
+    summary = build_summary(total, discarded, len(df))
+    SUMMARY_PATH.parent.mkdir(parents=True, exist_ok=True)
+    SUMMARY_PATH.write_text(summary + "\n", encoding="utf-8")
+    print(summary)
+    print(f"Archivo creado: {config.PROCESSED_RECIPES_PATH}")
 
 
 if __name__ == "__main__":

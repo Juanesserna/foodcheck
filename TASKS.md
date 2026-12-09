@@ -228,7 +228,8 @@
 
 ### T-18 — Generar el dataset procesado (`build_dataset.py`, parte 3)
 
-- [ ] **Objetivo:** integrar los perfiles, guardar el CSV limpio y mostrar el resumen.
+- [x] **Objetivo:** integrar los perfiles, guardar el CSV limpio y mostrar el resumen.
+- **Evidencia:** `python scripts/build_dataset.py` crea `data/processed/recipes_clean.csv` (≈ 12 MB, sin nulos) en unos 35 s. Resumen en `docs/evidencias/T-18_resumen_dataset.txt`.
 - **Resultado esperado:**
   - Ejecutar `python scripts/build_dataset.py` crea `data/processed/recipes_clean.csv`, con las listas guardadas como texto separado por `|`.
   - La consola muestra cuántas recetas se leyeron, cuántas se descartaron por cada motivo y cuántas se conservaron.
