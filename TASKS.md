@@ -99,14 +99,16 @@
 
 ### T-07 👤 — Descargar el dataset de Food.com
 
-- [ ] **Objetivo:** tener el dataset crudo en el equipo.
+- [x] **Objetivo:** tener el dataset crudo en el equipo.
+- **Evidencia:** existe `data/raw/RAW_recipes.csv` (294 520 189 bytes) y `git check-ignore` confirma que Git lo ignora.
 - **Resultado esperado:** existe `data/raw/RAW_recipes.csv`, descargado de Kaggle ("Food.com Recipes and User Interactions"), y Git lo ignora.
 - **Requisito relacionado:** RF-10.
 - **Depende de:** T-01
 
 ### T-08 — Inspeccionar el formato real del dataset
 
-- [ ] **Objetivo:** confirmar las columnas y el formato de `nutrition` antes de programar la limpieza.
+- [x] **Objetivo:** confirmar las columnas y el formato de `nutrition` antes de programar la limpieza.
+- **Evidencia:** `docs/evidencias/T-08_inspeccion_dataset.md`. 231 637 filas; `nutrition` tiene 7 valores (kcal y % del valor diario), como se suponía.
 - **Resultado esperado:** `docs/evidencias/T-08_inspeccion_dataset.md` contiene:
   - El número de filas.
   - Los nombres de las columnas.
