@@ -173,7 +173,8 @@
 
 ### T-13 — Carga y parseo del dataset (`build_dataset.py`, parte 1)
 
-- [ ] **Objetivo:** leer el CSV crudo y convertir sus columnas a tipos utilizables.
+- [x] **Objetivo:** leer el CSV crudo y convertir sus columnas a tipos utilizables.
+- **Evidencia:** el script lee 231 637 filas; `ingredients`, `steps` y `tags` quedan como listas y `nutrition` como 7 columnas numéricas sin nulos. Un CSV sin las columnas esperadas se rechaza con un mensaje que las nombra.
 - **Resultado esperado:**
   - El script valida que existan las columnas esperadas. Si falta alguna, se detiene con un mensaje claro.
   - Convierte `ingredients`, `steps` y `tags` en listas.
