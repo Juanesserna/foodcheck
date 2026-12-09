@@ -147,7 +147,8 @@
 
 ### T-11 — Normalización de ingredientes (`ingredients.py` + `SYNONYMS`)
 
-- [ ] **Objetivo:** convertir textos libres de Food.com a un término del vocabulario, a `PANTRY` o a `None`.
+- [x] **Objetivo:** convertir textos libres de Food.com a un término del vocabulario, a `PANTRY` o a `None`.
+- **Evidencia:** los 6 ejemplos dan el resultado esperado. Se revisó sobre los textos reales del dataset y se agregó `EXCLUDED_TERMS` para los falsos positivos (`PLAN.md` §16). Estimado preliminar: más de 18 000 recetas pasarían los filtros de RN-04.
 - **Resultado esperado:**
   - `config.py` define `SYNONYMS` (plurales y variantes frecuentes).
   - `normalize_ingredient` aplica las reglas de la frase más larga a la más corta (PLAN §6 Módulo 3). Por ejemplo:

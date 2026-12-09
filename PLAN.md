@@ -563,6 +563,7 @@ Si el usuario cambia el perfil o N, se repite **solo el paso 5**, sin volver a d
 | 2026-12-09 | Calcular faltantes con `R @ (1 − u)` y ordenar con similitud coseno | Es vectorizado (rápido), explicable y usa scikit-learn/numpy, que el equipo domina | David Muñoz García |
 | 2026-12-09 | Guardar listas en el CSV como texto separado por `\|` | Evita dependencias extra (por ejemplo, pyarrow para parquet) | Andrés Esteban Mesa |
 | 2026-12-09 | Mini-dataset ficticio solo en `tests/conftest.py` | Las pruebas son rápidas y reproducibles. No se usa en la app, así que no viola la regla de no inventar recetas | David Muñoz García |
+| 2026-12-09 | Revisar una lista de exclusiones (`EXCLUDED_TERMS`) antes de las reglas de normalización | Evita falsos positivos como "chicken broth" → pollo o "strawberry ice cream" → fresa, que el orden por longitud no resuelve | Equipo |
 ## 17. Resultado esperado
 
 **Al finalizar**, la carpeta `FoodCheck/` contiene:
