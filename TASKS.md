@@ -217,7 +217,8 @@
 
 ### T-17 — Pruebas de perfiles (`tests/test_profiles.py`)
 
-- [ ] **Objetivo:** comprobar los puntajes y las etiquetas.
+- [x] **Objetivo:** comprobar los puntajes y las etiquetas.
+- **Evidencia:** `pytest tests/test_profiles.py` → 7 passed, incluidos CP-15, receta con pollo no vegetariana y receta sin puntajes altos como "Balanceado".
 - **Resultado esperado:** `pytest tests/test_profiles.py` pasa. Incluye estos casos:
   - La receta con más proteína tiene la etiqueta "Alto en proteína" (CP-15).
   - Una receta con pollo no es vegetariana.
