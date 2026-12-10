@@ -381,7 +381,8 @@
 
 ### T-32 — Ajuste del umbral y medición de tiempos
 
-- [ ] **Objetivo:** elegir el umbral de confianza y comprobar el rendimiento.
+- [x] **Objetivo:** elegir el umbral de confianza y comprobar el rendimiento.
+- **Evidencia:** `docs/evidencias/T-32_umbral_y_tiempos.md`. Umbral elegido: **0.20**; la detección más lenta tardó 0.24 s. **Limitación:** solo acierta 9 de 29 ingredientes (confunde muchos con manzana).
 - **Resultado esperado:**
   - `docs/evidencias/T-32_umbral_y_tiempos.md` registra, por cada foto, los ingredientes reales, los detectados y el tiempo de detección.
   - Se elige un umbral (inicial 0.15) y queda actualizado en `config.py`.

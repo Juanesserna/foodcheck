@@ -31,7 +31,8 @@ PROFILE_WEIGHT = 0.3
 
 # --- Detección (RN-08) ---
 # Confianza mínima: qué tan seguro debe estar el modelo para aceptar una detección.
-CONFIDENCE_THRESHOLD = 0.15
+# Ajustado con las fotos de samples/ (T-32): frente a 0.15, mismos aciertos y menos falsos.
+CONFIDENCE_THRESHOLD = 0.20
 
 # --- Etiquetas de perfil (RN-06) ---
 LABEL_THRESHOLD = 0.7
