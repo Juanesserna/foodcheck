@@ -426,7 +426,8 @@
 
 ### T-36 — Carga de recursos y errores de arranque (`app.py`)
 
-- [ ] **Objetivo:** cargar el modelo y las recetas una sola vez y manejar los archivos faltantes.
+- [x] **Objetivo:** cargar el modelo y las recetas una sola vez y manejar los archivos faltantes.
+- **Evidencia:** recursos con `st.cache_resource` y `st.cache_data`. Quitando temporalmente el CSV o el modelo, la app muestra el mensaje en español sin excepciones (CP-19). El ingreso manual se verifica en T-38.
 - **Resultado esperado:**
   - `IngredientDetector` y `RecipeRecommender` se cargan con caché.
   - Si falta el CSV, la app muestra la instrucción de §18 sin *traceback* (CP-19).
