@@ -6,7 +6,7 @@ import streamlit as st
 
 from foodcheck import config
 from foodcheck.ingredients import to_spanish
-from foodcheck.recommender import Recommendation
+from foodcheck.recommender import Recommendation, RecommendationResult
 
 # (columna del dataset, nombre visible). Salvo las calorías, vienen en % del valor diario.
 NUTRIENTS = (
@@ -116,3 +116,36 @@ def render_recipe_card(item: Recommendation) -> None:
         with st.expander("Ver pasos"):
             steps = "".join(f"<li>{escape(step)}</li>" for step in recipe["steps"])
             st.html(f"<ol>{steps}</ol>")
+
+
+def _render_group(title: str, items: list[Recommendation], empty_message: str) -> None:
+    st.subheader(title)
+    if not items:
+        st.info(empty_message)
+        return
+    count = len(items)
+    st.caption("Se encontró 1 plato" if count == 1 else f"Se encontraron {count} platos")
+    columns = st.columns(2)
+    for position, item in enumerate(items):
+        with columns[position % 2]:
+            render_recipe_card(item)
+
+
+def render_results(result: RecommendationResult) -> None:
+    """Dibuja los dos grupos de platos y sus mensajes cuando no hay resultados."""
+    if not result.ready and not result.almost:
+        st.info(
+            "No encontramos platos con estos ingredientes. "
+            "Prueba agregando más ingredientes o cambiando el perfil."
+        )
+        return
+    _render_group(
+        "✅ Puedes prepararlos ya",
+        result.ready,
+        "No hay platos con exactamente estos ingredientes. Revisa las opciones adicionales.",
+    )
+    _render_group(
+        "🛒 Te faltan 1 o 2 ingredientes",
+        result.almost,
+        "No hay platos a los que les falten solo 1 o 2 ingredientes.",
+    )

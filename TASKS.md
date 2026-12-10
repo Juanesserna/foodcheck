@@ -476,7 +476,8 @@
 
 ### T-40 — Sección de resultados (`render_results`)
 
-- [ ] **Objetivo:** mostrar los dos grupos y los mensajes de grupo vacío.
+- [x] **Objetivo:** mostrar los dos grupos y los mensajes de grupo vacío.
+- **Evidencia:** con `AppTest`: dos secciones con "Se encontraron X platos"; N = 3 limita cada grupo a 3; cambiar perfil o N recalcula sin nueva búsqueda ni detección; aparecen el mensaje de grupo vacío y el general cuando ambos lo están.
 - **Resultado esperado:**
   - Aparecen las secciones "✅ Puedes prepararlos ya" y "🛒 Te faltan 1 o 2 ingredientes".
   - Cada sección indica "Se encontraron X platos".

@@ -16,7 +16,13 @@ from foodcheck.detector import (
 )
 from foodcheck.ingredients import to_english, to_spanish
 from foodcheck.recommender import DatasetNotFoundError, RecipeRecommender, load_recipes
-from foodcheck.validation import ValidationError, validate_image, validate_ingredients
+from foodcheck.validation import (
+    ValidationError,
+    validate_image,
+    validate_ingredients,
+    validate_profile,
+    validate_top_n,
+)
 
 logger = logging.getLogger("foodcheck")
 
@@ -124,12 +130,29 @@ def edit_ingredients() -> None:
     st.session_state.searched = {to_english(name) for name in selected}
 
 
+def show_results(recommender: RecipeRecommender | None, profile: str, top_n: int) -> None:
+    """Muestra los platos de la última búsqueda con el perfil y la cantidad actuales."""
+    ingredients = st.session_state.get("searched")
+    if not ingredients or recommender is None:
+        return
+    try:
+        result = recommender.recommend(
+            ingredients, validate_profile(profile), validate_top_n(top_n)
+        )
+        ui_components.render_results(result)
+    except ValidationError as error:
+        st.error(str(error))
+    except Exception:
+        logger.exception("Falló la recomendación")
+        st.error(UNEXPECTED_ERROR_MESSAGE)
+
+
 def main() -> None:
     """Dibuja la página."""
     st.set_page_config(page_title="FoodCheck", page_icon="🥗", layout="wide")
-    ui_components.render_sidebar()
+    profile, top_n = ui_components.render_sidebar()
     st.title("¿Qué puedo cocinar hoy?")
-    detector, _ = load_resources()
+    detector, recommender = load_resources()
 
     uploaded = ui_components.render_upload()
     update_photo_state(uploaded, detector)
@@ -146,6 +169,7 @@ def main() -> None:
         return  # Aún no hay foto. Sin modelo, en cambio, se permite escribir a mano.
 
     edit_ingredients()
+    show_results(recommender, profile, top_n)
 
 
 main()
