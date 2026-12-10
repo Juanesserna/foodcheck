@@ -470,7 +470,7 @@
   - Los 7 nutrientes con sus unidades.
   - Tiempo, con el formato "⏱ X min".
   - Pasos numerados dentro de un desplegable.
-  - **Ningún porcentaje.**
+  - **Ningún porcentaje de coincidencia** (CA-09).
 - **Requisito relacionado:** RF-09 · RN-09 · CA-05, CA-09.
 - **Depende de:** T-24, T-35
 
@@ -562,8 +562,8 @@
 ### T-47 — Registro de limitaciones y definición de terminado
 
 - [x] **Objetivo:** cerrar la especificación con lo realmente logrado.
-- **Avance:** en `PROJECT_SPEC.md` §24 quedan marcados 5 de 6 puntos; las limitaciones están en el README y los cambios en `PLAN.md` §16 y `PROJECT_SPEC.md` §25.
-- **Sin marcar:** "Criterios de aceptación", hasta que el equipo ajuste la redacción de CA-09: pide "ningún porcentaje" y las tarjetas muestran los nutrientes en % del valor diario (`PLAN.md` §9).
+- **Avance:** en `PROJECT_SPEC.md` §24 quedan marcados los 6 puntos; las limitaciones están en el README y los cambios en `PLAN.md` §16 y `PROJECT_SPEC.md` §25.
+- **CA-09:** el equipo aclaró su redacción (`PROJECT_SPEC.md` 1.3) y se marcaron los criterios de aceptación.
 - **Resultado esperado:**
   - Se marcan las casillas de `PROJECT_SPEC.md` §24 que tienen evidencia.
   - Las limitaciones conocidas quedan en el README (por ejemplo, detección de granos y alimentos picados, o recetas en inglés).

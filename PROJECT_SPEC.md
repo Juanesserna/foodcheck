@@ -6,7 +6,7 @@
 | Campo | Valor |
 |---|---|
 | Proyecto | FoodCheck |
-| Versión | 1.2 |
+| Versión | 1.3 |
 | Responsable | Juan Esteban Serna Grajales (líder) · Andrés Esteban Mesa · David Muñoz García |
 | Fecha | 2026-12-09 |
 | Estado | Aprobado |
@@ -446,7 +446,7 @@ El sistema **NO** debe:
 - **CA-06:** con N = 3, cada grupo muestra como máximo 3 platos. Con el valor por defecto, como máximo 5.
 - **CA-07:** con el perfil Vegetariano, ningún plato mostrado contiene carne ni pescado del vocabulario.
 - **CA-08:** con el mismo conjunto de ingredientes, el primer plato del perfil "Bajo en calorías" tiene igual o menos calorías que el primero del perfil "Antojo/Indulgente", siempre que ambos grupos tengan resultados.
-- **CA-09:** cada tarjeta muestra nombre, etiquetas de perfil, ingredientes, nutrientes (7 valores), tiempo y pasos desplegables, y **no** muestra ningún porcentaje.
+- **CA-09:** cada tarjeta muestra nombre, etiquetas de perfil, ingredientes, nutrientes (7 valores), tiempo y pasos desplegables, y **no** muestra porcentajes de coincidencia (el % del valor diario de los nutrientes sí se muestra).
 - **CA-10:** con internet desactivado, la app completa el flujo de punta a punta.
 - **CA-11:** la barra lateral muestra los avisos de despensa básica y de información nutricional aproximada.
 
@@ -510,7 +510,7 @@ Cada plato viene en una tarjeta con sus etiquetas de perfil, ingredientes, nutri
 
 - [x] Requisitos obligatorios implementados.
 - [x] Restricciones respetadas.
-- [ ] Criterios de aceptación verificados.
+- [x] Criterios de aceptación verificados.
 - [x] Casos de prueba documentados.
 - [x] Errores y limitaciones conocidos registrados.
 - [x] Código y documentación disponibles.
@@ -522,6 +522,7 @@ Cada plato viene en una tarjeta con sus etiquetas de perfil, ingredientes, nutri
 | 1.0 | 2026-12-09 | Especificación inicial | Juan Esteban Serna Grajales |
 | 1.1 | 2026-12-09 | §7: modelo `yolov8l-worldv2` en lugar de `yolov8s-worldv2`, por su mejor detección | Los tres integrantes |
 | 1.2 | 2026-12-09 | §24: se marcan los puntos con evidencia. CP-17 pasa sin Wi-Fi. Queda pendiente marcar los criterios de aceptación por la redacción de CA-09 | Juan Esteban Serna Grajales |
+| 1.3 | 2026-12-09 | CA-09: se aclara que solo se excluyen los porcentajes de coincidencia. §24: se marcan los criterios de aceptación | Los tres integrantes |
 
 ---
 
