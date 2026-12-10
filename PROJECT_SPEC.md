@@ -511,7 +511,7 @@ Cada plato viene en una tarjeta con sus etiquetas de perfil, ingredientes, nutri
 - [x] Requisitos obligatorios implementados.
 - [x] Restricciones respetadas.
 - [ ] Criterios de aceptación verificados.
-- [ ] Casos de prueba documentados.
+- [x] Casos de prueba documentados.
 - [x] Errores y limitaciones conocidos registrados.
 - [x] Código y documentación disponibles.
 
@@ -521,7 +521,7 @@ Cada plato viene en una tarjeta con sus etiquetas de perfil, ingredientes, nutri
 |---|---|---|---|
 | 1.0 | 2026-12-09 | Especificación inicial | Juan Esteban Serna Grajales |
 | 1.1 | 2026-12-09 | §7: modelo `yolov8l-worldv2` en lugar de `yolov8s-worldv2`, por su mejor detección | Los tres integrantes |
-| 1.2 | 2026-12-09 | §24: se marcan los puntos con evidencia. Quedan pendientes los criterios de aceptación (CA-10) y los casos de prueba (CP-17) | Juan Esteban Serna Grajales |
+| 1.2 | 2026-12-09 | §24: se marcan los puntos con evidencia. CP-17 pasa sin Wi-Fi. Queda pendiente marcar los criterios de aceptación por la redacción de CA-09 | Juan Esteban Serna Grajales |
 
 ---
 

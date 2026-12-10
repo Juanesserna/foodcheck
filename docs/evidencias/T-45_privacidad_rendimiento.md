@@ -10,7 +10,7 @@ Fecha: 2026-12-09.
 - 0 intentos de conexión externa desde Python.
 - 0 recursos externos pedidos por la página.
 
-**Pendiente:** repetirlo con el Wi-Fi apagado y guardar la captura como `CP-17_sin_wifi.png`.
+**Prueba real (pasa):** el 2026-12-09 Juan Esteban Serna Grajales ejecutó la app con el Wi-Fi apagado y confirmó que funcionó. No se guardó captura.
 
 ## Las fotos no se guardan
 

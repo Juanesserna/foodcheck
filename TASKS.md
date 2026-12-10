@@ -533,9 +533,9 @@
 
 ### T-45 — Pruebas de privacidad, rendimiento y robustez
 
-- [ ] **Objetivo:** comprobar los requisitos no funcionales.
+- [x] **Objetivo:** comprobar los requisitos no funcionales.
 - **Avance:** `docs/evidencias/T-45_privacidad_rendimiento.md`: pasan CP-18, CP-19 y la prueba de que las fotos no se guardan; el flujo funciona con la red bloqueada por software.
-- **Pendiente (equipo):** CP-17 con el Wi-Fi apagado y su captura.
+- **CP-17:** pasa con el Wi-Fi apagado, según la prueba de Juan Esteban Serna Grajales (2026-12-09). Falta la captura.
 - **Resultado esperado:**
   - **CP-17:** con el Wi-Fi apagado, el flujo completo funciona (captura).
   - **Fotos:** no se crean archivos nuevos en el proyecto después de usar la app.
@@ -561,9 +561,9 @@
 
 ### T-47 — Registro de limitaciones y definición de terminado
 
-- [ ] **Objetivo:** cerrar la especificación con lo realmente logrado.
-- **Avance:** en `PROJECT_SPEC.md` §24 quedan marcados 4 de 6 puntos; las limitaciones están en el README y los cambios en `PLAN.md` §16 y `PROJECT_SPEC.md` §25.
-- **Pendiente:** marcar "Criterios de aceptación" y "Casos de prueba" cuando se haga CP-17 sin Wi-Fi (CA-10). Revisar la redacción de CA-09: pide "ningún porcentaje" y las tarjetas muestran los nutrientes en % del valor diario (`PLAN.md` §9).
+- [x] **Objetivo:** cerrar la especificación con lo realmente logrado.
+- **Avance:** en `PROJECT_SPEC.md` §24 quedan marcados 5 de 6 puntos; las limitaciones están en el README y los cambios en `PLAN.md` §16 y `PROJECT_SPEC.md` §25.
+- **Sin marcar:** "Criterios de aceptación", hasta que el equipo ajuste la redacción de CA-09: pide "ningún porcentaje" y las tarjetas muestran los nutrientes en % del valor diario (`PLAN.md` §9).
 - **Resultado esperado:**
   - Se marcan las casillas de `PROJECT_SPEC.md` §24 que tienen evidencia.
   - Las limitaciones conocidas quedan en el README (por ejemplo, detección de granos y alimentos picados, o recetas en inglés).
