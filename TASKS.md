@@ -523,7 +523,8 @@
 
 ### T-44 — Casos de prueba manuales
 
-- [ ] **Objetivo:** ejecutar los casos manuales de la especificación.
+- [x] **Objetivo:** ejecutar los casos manuales de la especificación.
+- **Evidencia:** `docs/evidencias/T-44_casos_manuales.md`: CP-01 a CP-08 pasan, cada uno con su captura `CP-0X_*.png`.
 - **Resultado esperado:**
   - CP-01 a CP-08 tienen captura en `docs/evidencias/`.
   - `docs/evidencias/T-44_casos_manuales.md` registra, por cada caso, el resultado (pasa / no pasa) y una observación.
