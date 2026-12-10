@@ -1,4 +1,4 @@
-# 🥗 FoodCheck
+# FoodCheck
 
 Aplicación web local que mira una foto de tus alimentos, reconoce los ingredientes y te recomienda recetas según el perfil nutricional que elijas. Todo ocurre en tu computador: no usa internet ni guarda tus fotos.
 

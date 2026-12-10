@@ -352,7 +352,7 @@ Si el usuario cambia el perfil o N, se repite **solo el paso 5**, sin volver a d
 - **Tipo:** web local con Streamlit, de una sola página.
 - **Pantallas** (secciones de la misma página, que aparecen a medida que avanza el flujo):
   1. **Barra lateral:**
-     - Título "🥗 FoodCheck".
+     - Título "FoodCheck".
      - Selector de perfil.
      - Deslizador de platos por grupo.
      - Aviso de despensa básica.
@@ -365,8 +365,8 @@ Si el usuario cambia el perfil o N, se repite **solo el paso 5**, sin volver a d
      - Selector múltiple de ingredientes.
      - Botón "Buscar platos".
   4. **Resultados:**
-     - Sección "✅ Puedes prepararlos ya".
-     - Sección "🛒 Te faltan 1 o 2 ingredientes".
+     - Sección "Puedes prepararlos ya".
+     - Sección "Te faltan 1 o 2 ingredientes".
      - Cada sección muestra tarjetas en cuadrícula con el texto "Se encontraron X platos".
 - **Controles principales:**
   - `st.file_uploader`
@@ -380,7 +380,7 @@ Si el usuario cambia el perfil o N, se repite **solo el paso 5**, sin volver a d
   - Etiquetas de perfil, en forma de "píldoras" de color.
   - Ingredientes: los que tienes en verde y los faltantes en naranja con el texto "Falta: …".
   - Tabla pequeña de 7 nutrientes, con calorías en kcal y el resto en % del valor diario.
-  - Tiempo, con el formato "⏱ 25 min".
+  - Tiempo, con el formato "Tiempo: 25 min".
   - Pasos numerados dentro de un desplegable.
 - **Tema (`.streamlit/config.toml`):**
   - `primaryColor = #2E7D32`
