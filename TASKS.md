@@ -414,7 +414,8 @@
 
 ### T-35 — Barra lateral (`render_sidebar`)
 
-- [ ] **Objetivo:** mostrar los controles y avisos de la barra lateral.
+- [x] **Objetivo:** mostrar los controles y avisos de la barra lateral.
+- **Evidencia:** verificado con `AppTest` y en el navegador: título, 6 perfiles (Balanceado por defecto), deslizador 1–10 (5 por defecto), aviso de despensa y aviso nutricional. `render_sidebar` devuelve perfil y N.
 - **Resultado esperado:**
   - La barra lateral muestra el título "🥗 FoodCheck".
   - Tiene un selector con los 6 perfiles (Balanceado por defecto) y un deslizador de 1 a 10 (5 por defecto).
