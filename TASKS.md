@@ -534,6 +534,8 @@
 ### T-45 — Pruebas de privacidad, rendimiento y robustez
 
 - [ ] **Objetivo:** comprobar los requisitos no funcionales.
+- **Avance:** `docs/evidencias/T-45_privacidad_rendimiento.md`: pasan CP-18, CP-19 y la prueba de que las fotos no se guardan; el flujo funciona con la red bloqueada por software.
+- **Pendiente (equipo):** CP-17 con el Wi-Fi apagado y su captura.
 - **Resultado esperado:**
   - **CP-17:** con el Wi-Fi apagado, el flujo completo funciona (captura).
   - **Fotos:** no se crean archivos nuevos en el proyecto después de usar la app.
