@@ -16,7 +16,7 @@
 1. Las tareas se ejecutan **en orden**, **una a la vez**. Una tarea empieza solo cuando las tareas de las que depende están terminadas.
 2. Una tarea está **terminada** cuando su *Resultado esperado* se puede comprobar con evidencia: salida de consola, `pytest`, una captura o un archivo generado. Sin evidencia, la tarea no se marca.
 3. Al terminar cada tarea: se marca `[x]`, se anota la evidencia y se hace **un commit** con el formato de la constitución. Por ejemplo, `feat: T-11 normalización de ingredientes`.
-4. Las tareas marcadas con **👤** requieren una acción manual del equipo, como descargar el dataset, tomar fotos o publicar en GitHub.
+4. Las tareas marcadas con **(manual)** requieren una acción manual del equipo, como descargar el dataset, tomar fotos o publicar en GitHub.
 5. Si una tarea revela una contradicción con la especificación (por ejemplo, el formato del dataset), se detiene y se aplica la gestión de cambios de la constitución (sección 9).
 
 **Documentos de referencia:** `CONSTITUTION.md` v1.0 · `PROJECT_SPEC.md` v1.0 · `PLAN.md` v1.0.
@@ -97,7 +97,7 @@
 - **Requisito relacionado:** RN-02, RN-03 · PROJECT_SPEC Anexo A.
 - **Depende de:** T-05
 
-### T-07 👤 — Descargar el dataset de Food.com
+### T-07 (manual) — Descargar el dataset de Food.com
 
 - [x] **Objetivo:** tener el dataset crudo en el equipo.
 - **Evidencia:** existe `data/raw/RAW_recipes.csv` (294 520 189 bytes) y `git check-ignore` confirma que Git lo ignora.
@@ -371,7 +371,7 @@
 - **Requisito relacionado:** RF-03 · CA-02.
 - **Depende de:** T-29
 
-### T-31 👤 — Fotos de prueba
+### T-31 (manual) — Fotos de prueba
 
 - [x] **Objetivo:** tener imágenes reales para ajustar y demostrar el detector.
 - **Evidencia:** `samples/` tiene 8 fotos: 7 con alimentos separados y 1 sin alimentos (`08_sin_alimentos.jpeg`).
@@ -417,7 +417,7 @@
 - [x] **Objetivo:** mostrar los controles y avisos de la barra lateral.
 - **Evidencia:** verificado con `AppTest` y en el navegador: título, 6 perfiles (Balanceado por defecto), deslizador 1–10 (5 por defecto), aviso de despensa y aviso nutricional. `render_sidebar` devuelve perfil y N.
 - **Resultado esperado:**
-  - La barra lateral muestra el título "🥗 FoodCheck".
+  - La barra lateral muestra el título "FoodCheck".
   - Tiene un selector con los 6 perfiles (Balanceado por defecto) y un deslizador de 1 a 10 (5 por defecto).
   - Muestra el aviso de la despensa básica y el aviso nutricional.
   - La función devuelve el perfil y N elegidos.
@@ -462,13 +462,13 @@
 ### T-39 — Tarjeta de plato (`render_recipe_card`)
 
 - [x] **Objetivo:** mostrar el detalle de cada plato.
-- **Evidencia:** la tarjeta incluye nombre, etiquetas, ingredientes en español con "Falta: …", 7 nutrientes con unidades, "⏱ X min" y pasos numerados desplegables; no muestra puntaje. Los únicos porcentajes son los de valor diario de los nutrientes (`PLAN.md` §9).
+- **Evidencia:** la tarjeta incluye nombre, etiquetas, ingredientes en español con "Falta: …", 7 nutrientes con unidades, "Tiempo: X min" y pasos numerados desplegables; no muestra puntaje. Los únicos porcentajes son los de valor diario de los nutrientes (`PLAN.md` §9).
 - **Resultado esperado:** la tarjeta muestra:
   - Nombre.
   - Etiquetas de perfil.
   - Ingredientes en español; en el grupo `almost`, los faltantes aparecen resaltados con el texto "Falta: …".
   - Los 7 nutrientes con sus unidades.
-  - Tiempo, con el formato "⏱ X min".
+  - Tiempo, con el formato "Tiempo: X min".
   - Pasos numerados dentro de un desplegable.
   - **Ningún porcentaje de coincidencia** (CA-09).
 - **Requisito relacionado:** RF-09 · RN-09 · CA-05, CA-09.
@@ -479,7 +479,7 @@
 - [x] **Objetivo:** mostrar los dos grupos y los mensajes de grupo vacío.
 - **Evidencia:** con `AppTest`: dos secciones con "Se encontraron X platos"; N = 3 limita cada grupo a 3; cambiar perfil o N recalcula sin nueva búsqueda ni detección; aparecen el mensaje de grupo vacío y el general cuando ambos lo están.
 - **Resultado esperado:**
-  - Aparecen las secciones "✅ Puedes prepararlos ya" y "🛒 Te faltan 1 o 2 ingredientes".
+  - Aparecen las secciones "Puedes prepararlos ya" y "Te faltan 1 o 2 ingredientes".
   - Cada sección indica "Se encontraron X platos".
   - Cada sección tiene su mensaje cuando está vacía, y hay un mensaje general cuando ambas lo están (§18).
   - Cambiar el perfil o N recalcula los resultados sin volver a detectar.
@@ -571,7 +571,7 @@
 - **Requisito relacionado:** PROJECT_SPEC §24, §25 · CONSTITUTION §9.
 - **Depende de:** T-44, T-45, T-46
 
-### T-48 👤 — Publicar en GitHub
+### T-48 (manual) — Publicar en GitHub
 
 - [x] **Objetivo:** subir el proyecto terminado al repositorio del equipo.
 - **Evidencia:** https://github.com/Juanesserna/foodcheck, fusionado en `main` con el PR #1. No contiene `data/raw/`, `models/*.pt`, `venv/` ni credenciales. La URL está en `PLAN.md` §14.
@@ -618,7 +618,7 @@
 | RN-08 Umbral de detección | T-29, T-32 |
 | RN-09 Sin porcentajes | T-24, T-39 |
 
-**Tareas que requieren acción del equipo (👤):**
+**Tareas que requieren acción del equipo (manual):**
 - T-07: descargar el dataset.
 - T-31: tomar las fotos de prueba. Se puede hacer desde ya, en paralelo.
 - T-48: publicar en GitHub.

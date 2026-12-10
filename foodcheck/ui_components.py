@@ -53,6 +53,8 @@ CARD_STYLES = """
 /* Streamlit escribe "20MB per file" (su límite técnico); el límite real de 10 MB ya está
    en la etiqueta del control, así que se oculta para no confundir al usuario. */
 [data-testid="stFileUploaderDropzoneInstructions"] { display: none; }
+/* La interfaz no usa íconos decorativos: se quita el ícono del botón de carga. */
+[data-testid="stFileUploaderDropzone"] [data-testid="stIconMaterial"] { display: none; }
 </style>
 """
 
@@ -65,7 +67,7 @@ def inject_styles() -> None:
 def render_sidebar() -> tuple[str, int]:
     """Dibuja la barra lateral y devuelve el perfil y el número de platos elegidos."""
     with st.sidebar:
-        st.title("🥗 FoodCheck")
+        st.title("FoodCheck")
         profile = st.selectbox("Perfil nutricional", config.PROFILES, key="profile")
         top_n = st.slider(
             "Platos por grupo",
@@ -78,12 +80,10 @@ def render_sidebar() -> tuple[str, int]:
         st.info(
             "**Despensa básica:** damos por hecho que tienes "
             f"{', '.join(config.PANTRY.values())}.",
-            icon="🧂",
         )
         st.warning(
             "**Valores nutricionales aproximados.** Vienen del dataset de Food.com y no "
             "constituyen consejo médico ni nutricional.",
-            icon="⚠️",
         )
     return profile, top_n
 
@@ -148,7 +148,7 @@ def render_recipe_card(item: Recommendation) -> None:
         st.html(
             f'<h4 class="fc-name">{escape(name)}</h4>'
             f"<div>{labels}</div>"
-            f'<p class="fc-time">⏱ {int(recipe["minutes"])} min</p>'
+            f'<p class="fc-time">Tiempo: {int(recipe["minutes"])} min</p>'
             f'<p class="fc-title">Ingredientes</p>'
             f"<div>{_ingredient_chips(recipe, item.missing)}</div>"
             f'<p class="fc-title">Nutrientes aproximados por porción</p>'
@@ -182,12 +182,12 @@ def render_results(result: RecommendationResult) -> None:
         )
         return
     _render_group(
-        "✅ Puedes prepararlos ya",
+        "Puedes prepararlos ya",
         result.ready,
         "No hay platos con exactamente estos ingredientes. Revisa las opciones adicionales.",
     )
     _render_group(
-        "🛒 Te faltan 1 o 2 ingredientes",
+        "Te faltan 1 o 2 ingredientes",
         result.almost,
         "No hay platos a los que les falten solo 1 o 2 ingredientes.",
     )

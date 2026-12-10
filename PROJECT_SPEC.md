@@ -122,13 +122,13 @@ Desarrollar una aplicación web local que, a partir de una fotografía de alimen
 
 - **Descripción:** al presionar "Buscar platos", el sistema busca las recetas en las que **todos** los ingredientes (sin contar la despensa básica, RN-02) están entre los ingredientes confirmados. Las ordena según el perfil activo (RN-05) y muestra las N primeras.
 - **Entrada:** ingredientes confirmados, perfil y N.
-- **Salida:** grupo "✅ Puedes prepararlos ya" con hasta N platos.
+- **Salida:** grupo "Puedes prepararlos ya" con hasta N platos.
 
 ### RF-08 — Recomendar platos con 1 o 2 ingredientes faltantes
 
 - **Descripción:** el sistema busca las recetas a las que les faltan **1 o 2** ingredientes respecto a los confirmados. Las ordena primero por menor número de faltantes y luego según el perfil activo, y muestra las N primeras.
 - **Entrada:** ingredientes confirmados, perfil y N.
-- **Salida:** grupo "🛒 Te faltan 1 o 2 ingredientes" con hasta N platos, indicando qué falta en cada uno.
+- **Salida:** grupo "Te faltan 1 o 2 ingredientes" con hasta N platos, indicando qué falta en cada uno.
 
 ### RF-09 — Mostrar detalle de cada plato
 
@@ -351,8 +351,8 @@ FoodCheck/
   - Selector múltiple con los ingredientes detectados preseleccionados, donde se puede quitar y agregar.
   - Botón "Buscar platos".
 - **Vista 3 — Resultados:**
-  - Sección "✅ Puedes prepararlos ya".
-  - Sección "🛒 Te faltan 1 o 2 ingredientes".
+  - Sección "Puedes prepararlos ya".
+  - Sección "Te faltan 1 o 2 ingredientes".
   - Cada plato es una tarjeta con nombre, etiquetas de perfil, ingredientes (los faltantes en naranja), nutrientes, tiempo y un desplegable "Ver pasos".
 - **Accesibilidad básica:**
   - Contraste de texto suficiente (texto oscuro sobre fondo claro).
@@ -501,8 +501,8 @@ El usuario ejecuta `streamlit run app.py` y se abre FoodCheck en el navegador, c
 
 Aparecen dos secciones:
 
-- **"✅ Puedes prepararlos ya":** por ejemplo, una tortilla de tomate y cebolla.
-- **"🛒 Te faltan 1 o 2 ingredientes":** por ejemplo, un sándwich al que le falta jamón.
+- **"Puedes prepararlos ya":** por ejemplo, una tortilla de tomate y cebolla.
+- **"Te faltan 1 o 2 ingredientes":** por ejemplo, un sándwich al que le falta jamón.
 
 Cada plato viene en una tarjeta con sus etiquetas de perfil, ingredientes, nutrientes aproximados, tiempo y pasos. Todo funciona sin internet y sin guardar la foto.
 
