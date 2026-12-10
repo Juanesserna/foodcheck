@@ -392,7 +392,8 @@
 
 ### T-33 — Prueba de integración del detector (`tests/test_detector.py`)
 
-- [ ] **Objetivo:** comprobar automáticamente que el detector funciona con el modelo real.
+- [x] **Objetivo:** comprobar automáticamente que el detector funciona con el modelo real.
+- **Evidencia:** `pytest -m slow tests/test_detector.py` → 4 passed. `pytest` (sin las lentas) → 83 passed.
 - **Resultado esperado:** `pytest -m slow tests/test_detector.py` pasa: con una foto de `samples/`, la detección devuelve `Detection` con tipos válidos y confianza ≥ umbral.
 - **Requisito relacionado:** RF-03.
 - **Depende de:** T-32
