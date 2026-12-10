@@ -6,7 +6,7 @@
 | Campo | Valor |
 |---|---|
 | Proyecto | FoodCheck |
-| Versión | 1.1 |
+| Versión | 1.2 |
 | Responsable | Juan Esteban Serna Grajales (líder) · Andrés Esteban Mesa · David Muñoz García |
 | Fecha | 2026-12-09 |
 | Estado | Aprobado |
@@ -508,12 +508,12 @@ Cada plato viene en una tarjeta con sus etiquetas de perfil, ingredientes, nutri
 
 ## 24. Definición de terminado
 
-- [ ] Requisitos obligatorios implementados.
-- [ ] Restricciones respetadas.
+- [x] Requisitos obligatorios implementados.
+- [x] Restricciones respetadas.
 - [ ] Criterios de aceptación verificados.
 - [ ] Casos de prueba documentados.
-- [ ] Errores y limitaciones conocidos registrados.
-- [ ] Código y documentación disponibles.
+- [x] Errores y limitaciones conocidos registrados.
+- [x] Código y documentación disponibles.
 
 ## 25. Registro de cambios
 
@@ -521,6 +521,7 @@ Cada plato viene en una tarjeta con sus etiquetas de perfil, ingredientes, nutri
 |---|---|---|---|
 | 1.0 | 2026-12-09 | Especificación inicial | Juan Esteban Serna Grajales |
 | 1.1 | 2026-12-09 | §7: modelo `yolov8l-worldv2` en lugar de `yolov8s-worldv2`, por su mejor detección | Los tres integrantes |
+| 1.2 | 2026-12-09 | §24: se marcan los puntos con evidencia. Quedan pendientes los criterios de aceptación (CA-10) y los casos de prueba (CP-17) | Juan Esteban Serna Grajales |
 
 ---
 

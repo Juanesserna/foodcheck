@@ -566,6 +566,9 @@ Si el usuario cambia el perfil o N, se repite **solo el paso 5**, sin volver a d
 | 2026-12-09 | Revisar una lista de exclusiones (`EXCLUDED_TERMS`) antes de las reglas de normalización | Evita falsos positivos como "chicken broth" → pollo o "strawberry ice cream" → fresa, que el orden por longitud no resuelve | Equipo |
 | 2026-12-09 | Usar `yolov8l-worldv2` en lugar de `yolov8s-worldv2` | El pequeño confundía muchos alimentos con manzana: 9 de 29 aciertos frente a 20 del grande (T-32) | Los tres integrantes |
 | 2026-12-09 | Subir `server.maxUploadSize` de 10 a 20 MB (el máximo permitido sigue siendo 10 MB) | Con 10, Streamlit rechazaba antes y mostraba su error en inglés; así lo muestra la app en español (CP-03) | Juan Esteban Serna Grajales |
+
+---
+
 ## 17. Resultado esperado
 
 **Al finalizar**, la carpeta `FoodCheck/` contiene:
