@@ -46,3 +46,16 @@ def render_photo(image, boxed) -> None:
     original_column.image(image, caption="Tu foto", width="stretch")
     if boxed is not None:
         boxed_column.image(boxed, caption="Ingredientes detectados", width="stretch")
+
+
+def render_ingredient_editor() -> tuple[list[str], bool]:
+    """Dibuja el selector de ingredientes. Devuelve la selección y si se pidió buscar."""
+    st.subheader("Revisa tus ingredientes")
+    selected = st.multiselect(
+        "Quita los que estén mal y agrega los que falten",
+        options=sorted(config.VOCABULARY.values()),
+        key="ingredients",
+        placeholder="Elige ingredientes",
+    )
+    pressed = st.button("Buscar platos", type="primary")
+    return selected, pressed

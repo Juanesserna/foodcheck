@@ -14,9 +14,9 @@ from foodcheck.detector import (
     draw_boxes,
     unique_ingredients,
 )
-from foodcheck.ingredients import to_spanish
+from foodcheck.ingredients import to_english, to_spanish
 from foodcheck.recommender import DatasetNotFoundError, RecipeRecommender, load_recipes
-from foodcheck.validation import ValidationError, validate_image
+from foodcheck.validation import ValidationError, validate_image, validate_ingredients
 
 logger = logging.getLogger("foodcheck")
 
@@ -110,6 +110,20 @@ def update_photo_state(uploaded, detector: IngredientDetector | None) -> None:
     st.session_state.searched = None
 
 
+def edit_ingredients() -> None:
+    """Deja corregir los ingredientes y registra la búsqueda al presionar el botón."""
+    selected, pressed = ui_components.render_ingredient_editor()
+    if not pressed:
+        return
+    try:
+        validate_ingredients(selected)
+    except ValidationError as error:
+        st.session_state.searched = None
+        st.error(str(error))
+        return
+    st.session_state.searched = {to_english(name) for name in selected}
+
+
 def main() -> None:
     """Dibuja la página."""
     st.set_page_config(page_title="FoodCheck", page_icon="🥗", layout="wide")
@@ -121,14 +135,17 @@ def main() -> None:
     update_photo_state(uploaded, detector)
 
     analysis = st.session_state.get("analysis")
-    if analysis is None:
-        return
-    if "error" in analysis:
+    if analysis and "error" in analysis:
         st.error(analysis["error"])
         return
-    ui_components.render_photo(analysis["image"], analysis["boxed"])
-    if analysis["notice"]:
-        st.warning(analysis["notice"])
+    if analysis:
+        ui_components.render_photo(analysis["image"], analysis["boxed"])
+        if analysis["notice"]:
+            st.warning(analysis["notice"])
+    elif detector is not None:
+        return  # Aún no hay foto. Sin modelo, en cambio, se permite escribir a mano.
+
+    edit_ingredients()
 
 
 main()

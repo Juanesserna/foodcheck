@@ -450,7 +450,8 @@
 
 ### T-38 — Editor de ingredientes y botón de búsqueda (`app.py`)
 
-- [ ] **Objetivo:** permitir confirmar y corregir los ingredientes.
+- [x] **Objetivo:** permitir confirmar y corregir los ingredientes.
+- **Evidencia:** con `AppTest`: 71 opciones con los detectados preseleccionados; quitando "cebolla" y agregando "arroz" se envía {egg, tomato, rice} (CP-07); con la lista vacía sale el mensaje de RN-07 (CP-08). Sin modelo, el selector se muestra sin necesidad de foto.
 - **Resultado esperado:**
   - Un selector múltiple muestra los 71 ingredientes en español, con los detectados preseleccionados.
   - El botón "Buscar platos" envía la lista final, convertida a inglés, al recomendador.
