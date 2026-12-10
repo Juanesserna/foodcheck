@@ -353,7 +353,8 @@
 
 ### T-29 — Detección de ingredientes (`detector.py`)
 
-- [ ] **Objetivo:** detectar ingredientes en una imagen con el modelo preparado.
+- [x] **Objetivo:** detectar ingredientes en una imagen con el modelo preparado.
+- **Evidencia:** sobre las 8 fotos de `samples/` con la red bloqueada: devuelve `Detection` con confianza ≥ 0.15, `unique_ingredients` no repite, la foto sin alimentos da lista vacía y hubo 0 intentos de conexión. La calidad de la detección se evalúa en T-32.
 - **Resultado esperado:**
   - Existe la dataclass `Detection`.
   - `IngredientDetector` carga `foodcheck_world.pt` en CPU.
