@@ -303,7 +303,7 @@ FoodCheck/
                     vocabulario     ─► prepare_model.py ─► foodcheck_world.pt
 
 [Cada uso]
- 1. Recepción ─► st.file_uploader recibe el archivo (Streamlit limita a 10 MB)
+ 1. Recepción ─► st.file_uploader recibe el archivo (Streamlit limita a 20 MB)
  2. Validación ─► validation.validate_image() ─► PIL.Image  |  ValidationError ─► st.error
  3. Procesamiento (visión) ─► detector.detect() ─► [Detection...]
                            ─► detector.draw_boxes() ─► imagen con recuadros
@@ -387,7 +387,7 @@ Si el usuario cambia el perfil o N, se repite **solo el paso 5**, sin volver a d
   - `backgroundColor = #FFFBF2`
   - `secondaryBackgroundColor = #EAF4E4`
   - `textColor = #1F2A1F`
-  - `server.maxUploadSize = 10`
+  - `server.maxUploadSize = 20`
   - Para las tarjetas y las píldoras se usa un bloque de CSS que se inyecta con `st.markdown`.
 - **Interacciones:**
   - Subir la foto dispara la validación y la detección (una vez por archivo).
@@ -505,7 +505,7 @@ Si el usuario cambia el perfil o N, se repite **solo el paso 5**, sin volver a d
   - Subir credenciales de Kaggle al repositorio.
   - Mostrar *tracebacks* con rutas internas.
 - **Validaciones:**
-  - **Doble límite de tamaño:** `server.maxUploadSize = 10` en Streamlit y la validación propia de 10 MB.
+  - **Doble límite de tamaño:** `server.maxUploadSize = 20` en Streamlit y la validación propia de 10 MB.
   - **Extensión:** solo jpg, jpeg o png.
   - **Apertura real con Pillow:** se rechaza lo que no sea una imagen, aunque tenga la extensión correcta.
   - **Entradas acotadas:** N y el perfil se eligen con controles de valores cerrados y además se validan en la lógica.
@@ -565,6 +565,7 @@ Si el usuario cambia el perfil o N, se repite **solo el paso 5**, sin volver a d
 | 2026-12-09 | Mini-dataset ficticio solo en `tests/conftest.py` | Las pruebas son rápidas y reproducibles. No se usa en la app, así que no viola la regla de no inventar recetas | David Muñoz García |
 | 2026-12-09 | Revisar una lista de exclusiones (`EXCLUDED_TERMS`) antes de las reglas de normalización | Evita falsos positivos como "chicken broth" → pollo o "strawberry ice cream" → fresa, que el orden por longitud no resuelve | Equipo |
 | 2026-12-09 | Usar `yolov8l-worldv2` en lugar de `yolov8s-worldv2` | El pequeño confundía muchos alimentos con manzana: 9 de 29 aciertos frente a 20 del grande (T-32) | Los tres integrantes |
+| 2026-12-09 | Subir `server.maxUploadSize` de 10 a 20 MB (el máximo permitido sigue siendo 10 MB) | Con 10, Streamlit rechazaba antes y mostraba su error en inglés; así lo muestra la app en español (CP-03) | Juan Esteban Serna Grajales |
 ## 17. Resultado esperado
 
 **Al finalizar**, la carpeta `FoodCheck/` contiene:

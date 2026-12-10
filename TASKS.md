@@ -405,10 +405,10 @@
 ### T-34 — Tema visual (`.streamlit/config.toml`)
 
 - [x] **Objetivo:** aplicar la paleta y el límite de subida.
-- **Evidencia:** en el navegador, fondo `rgb(255,251,242)` y texto `rgb(31,42,31)`; `maxUploadSize = 10`. Se desactivó `gatherUsageStats` (RNF-02) y la app solo escucha en `localhost`.
+- **Evidencia:** en el navegador, fondo `rgb(255,251,242)` y texto `rgb(31,42,31)`; `maxUploadSize` configurado. Se desactivó `gatherUsageStats` (RNF-02) y la app solo escucha en `localhost`.
 - **Resultado esperado:**
   - Con `streamlit run app.py` (con un `app.py` mínimo), la app se ve con verde `#2E7D32`, fondo crema `#FFFBF2`, fondo secundario `#EAF4E4` y texto `#1F2A1F`.
-  - `server.maxUploadSize = 10`.
+  - `server.maxUploadSize = 20` (cambio registrado en `PLAN.md` §16).
 - **Requisito relacionado:** PROJECT_SPEC §13.
 - **Depende de:** T-03
 
@@ -439,7 +439,7 @@
 
 - [x] **Objetivo:** implementar los pasos 1 a 3 del flujo.
 - **Evidencia:** en un navegador real: foto válida muestra original y recuadros; GIF y archivo dañado muestran su mensaje sin detección; la foto sin alimentos muestra "No reconocimos ingredientes…". La detección se guarda en `session_state` por archivo.
-- **Pendiente:** con más de 10 MB, el límite de Streamlit actúa primero y muestra su mensaje en inglés (CP-03).
+- **CP-03:** un archivo de 12 MB muestra "La imagen supera los 10 MB. Usa una imagen más liviana." (con más de 20 MB el aviso es el de Streamlit, en inglés).
 - **Resultado esperado:**
   - Al subir una imagen válida, se ven la foto original y la foto con recuadros.
   - La detección se ejecuta **solo una vez por archivo**, porque se guarda en `session_state`.

@@ -8,8 +8,9 @@ textColor = "#1F2A1F"
 font = "sans-serif"
 
 [server]
-# Límite de subida en MB
-maxUploadSize = 10
+# Límite de subida en MB. Es mayor que los 10 MB permitidos para que el rechazo lo haga
+# la validación de la app, con su mensaje en español (CP-03).
+maxUploadSize = 20
 # Solo se puede abrir desde este computador, no desde otros de la red
 address = "localhost"
 
