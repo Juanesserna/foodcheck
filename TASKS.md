@@ -365,7 +365,8 @@
 
 ### T-30 — Dibujo de recuadros (`draw_boxes`)
 
-- [ ] **Objetivo:** mostrar dónde está cada ingrediente detectado.
+- [x] **Objetivo:** mostrar dónde está cada ingrediente detectado.
+- **Evidencia:** `draw_boxes` devuelve una imagen nueva (la original no cambia) con un recuadro y nombre en español por detección; con 4 detecciones dibuja 4, y las tildes y la ñ se ven bien.
 - **Resultado esperado:** `draw_boxes(image, detections)` devuelve una imagen nueva con un rectángulo y el nombre **en español** por cada detección. Si hay 4 detecciones, se dibujan 4 recuadros.
 - **Requisito relacionado:** RF-03 · CA-02.
 - **Depende de:** T-29

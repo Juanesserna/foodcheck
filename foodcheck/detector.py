@@ -13,11 +13,14 @@ from pathlib import Path
 os.environ["YOLO_OFFLINE"] = "True"
 os.environ["YOLO_AUTOINSTALL"] = "False"
 
-from PIL import Image  # noqa: E402
+from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 from ultralytics import YOLOWorld  # noqa: E402
 
 from foodcheck import config  # noqa: E402
 from foodcheck.ingredients import to_spanish  # noqa: E402
+
+BOX_COLOR = "#2E7D32"
+TEXT_COLOR = "white"
 
 
 class ModelNotFoundError(Exception):
@@ -66,3 +69,36 @@ class IngredientDetector:
 def unique_ingredients(detections: list[Detection]) -> list[str]:
     """Devuelve los ingredientes detectados sin repetir (3 tomates cuentan una vez)."""
     return list(dict.fromkeys(detection.ingredient for detection in detections))
+
+
+def _load_font(size: int) -> ImageFont.FreeTypeFont:
+    """Usa Arial (tiene tildes y ñ) y, si no está, la fuente incluida en Pillow."""
+    try:
+        return ImageFont.truetype("arial.ttf", size)
+    except OSError:
+        return ImageFont.load_default(size)
+
+
+def draw_boxes(image: Image.Image, detections: list[Detection]) -> Image.Image:
+    """Devuelve una copia de la imagen con un recuadro y el nombre en español por detección."""
+    output = image.copy()
+    draw = ImageDraw.Draw(output)
+    # El grosor y la letra crecen con la foto para que se lean en cualquier tamaño.
+    width = max(2, max(output.size) // 300)
+    font = _load_font(max(14, max(output.size) // 45))
+
+    for detection in detections:
+        x1, y1, x2, y2 = detection.box
+        draw.rectangle((x1, y1, x2, y2), outline=BOX_COLOR, width=width)
+        left, top, right, bottom = draw.textbbox((0, 0), detection.label_es, font=font)
+        label_width, label_height = right - left + 2 * width, bottom - top + 2 * width
+        # La etiqueta va encima del recuadro, o dentro si no cabe arriba.
+        label_y = y1 - label_height if y1 >= label_height else y1
+        draw.rectangle((x1, label_y, x1 + label_width, label_y + label_height), fill=BOX_COLOR)
+        draw.text(
+            (x1 + width - left, label_y + width - top),
+            detection.label_es,
+            fill=TEXT_COLOR,
+            font=font,
+        )
+    return output
