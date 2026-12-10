@@ -317,7 +317,8 @@
 
 ### T-26 — Prueba de integración con el dataset real
 
-- [ ] **Objetivo:** confirmar que el recomendador funciona con el CSV real.
+- [x] **Objetivo:** confirmar que el recomendador funciona con el CSV real.
+- **Evidencia:** `docs/evidencias/T-26_integracion_recomendador.txt`. Los 6 perfiles devuelven 5 + 5 platos; la búsqueda más lenta tardó 0.067 s. CA-08 se cumple en 991 comparaciones.
 - **Resultado esperado:**
   - Una búsqueda con `{egg, tomato, onion, cheese}` en cada uno de los 6 perfiles devuelve resultados sin errores.
   - Cada búsqueda tarda 2 s o menos.
