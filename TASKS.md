@@ -341,7 +341,8 @@
 
 ### T-28 — Pruebas de validación (`tests/test_validation.py`)
 
-- [ ] **Objetivo:** comprobar todas las validaciones.
+- [x] **Objetivo:** comprobar todas las validaciones.
+- **Evidencia:** `pytest tests/test_validation.py` → 19 passed, con CP-01 a CP-04 y CP-08.
 - **Resultado esperado:** `pytest tests/test_validation.py` pasa. Incluye estos casos:
   - JPG válido, PNG válido, `.gif`, más de 10 MB y bytes corruptos (CP-01 a CP-04).
   - N = 0, N = 11, perfil inexistente y lista vacía.
