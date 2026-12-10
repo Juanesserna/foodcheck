@@ -330,7 +330,8 @@
 
 ### T-27 — Validación de entradas (`validation.py`)
 
-- [ ] **Objetivo:** rechazar entradas inválidas con mensajes en español.
+- [x] **Objetivo:** rechazar entradas inválidas con mensajes en español.
+- **Evidencia:** `validate_image` devuelve en RGB las 8 fotos de `samples/`; los rechazos y mensajes de §18 se prueban en T-28.
 - **Resultado esperado:**
   - Existe `ValidationError`.
   - `validate_image` acepta JPG y PNG válidos de 10 MB o menos, los devuelve como `PIL.Image` en RGB y rechaza otro formato, más de 10 MB o archivos dañados, con los mensajes de §18.
