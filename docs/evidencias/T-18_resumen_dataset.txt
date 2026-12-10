@@ -1,0 +1,11 @@
+Recetas leídas: 231637
+  Descartadas (algún ingrediente fuera del vocabulario): 210812
+  Descartadas (menos de 2 o más de 12 ingredientes): 1722
+  Descartadas (sin nombre): 0
+  Descartadas (sin pasos): 0
+  Descartadas (nutrición inválida): 0
+  Descartadas (tiempo fuera de 1-180 minutos): 1058
+  Descartadas (calorías fuera de 1-3000 kcal): 84
+  Descartadas (nombre duplicado): 72
+Total descartadas: 213748
+Recetas conservadas: 17889

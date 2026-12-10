@@ -54,7 +54,7 @@ Versiones de referencia: son las más recientes disponibles en PyPI para Python 
 | pillow | Abrir y validar imágenes, dibujar recuadros con nombres en español | 13.0.x |
 | streamlit | Interfaz web local | 1.68.x |
 | pytest | Pruebas automáticas | 9.2.x |
-| Modelo `yolov8s-worldv2.pt` | Pesos preentrenados de YOLO-World | Lo descarga ultralytics |
+| Modelo `yolov8l-worldv2.pt` (≈ 90 MB) | Pesos preentrenados de YOLO-World | Lo descarga ultralytics |
 | Dataset Food.com (`RAW_recipes.csv`) | Recetas, ingredientes, pasos y nutrientes | Versión publicada en Kaggle |
 
 - **Dependencias adicionales:** ninguna fuera de las aprobadas en la constitución. OpenCV llega como dependencia interna de ultralytics, pero **no se usa directamente**: para dibujar se usa Pillow.
@@ -129,7 +129,7 @@ FoodCheck/
 ├── data/
 │   ├── raw/                      # RAW_recipes.csv (no se sube a Git)
 │   └── processed/                # recipes_clean.csv
-├── models/                       # yolov8s-worldv2.pt y foodcheck_world.pt (no se suben)
+├── models/                       # yolov8l-worldv2.pt y foodcheck_world.pt (no se suben)
 ├── samples/                      # Fotos de prueba tomadas por el equipo
 ├── docs/
 │   └── evidencias/               # Capturas y salidas de pruebas
@@ -260,7 +260,7 @@ FoodCheck/
 - **Responsabilidad:** dejar YOLO-World listo con nuestro vocabulario, **una sola vez y con internet**.
 - **Entradas:** la lista en inglés de `VOCABULARY` (config).
 - **Procesamiento:**
-  1. Descargar o cargar `yolov8s-worldv2.pt`.
+  1. Descargar o cargar `yolov8l-worldv2.pt`.
   2. Llamar a `set_classes(vocabulario)`. Internamente, CLIP convierte cada palabra en un vector (*embedding*) que el detector compara contra la imagen.
   3. Guardar el resultado como `models/foodcheck_world.pt`.
 - **Salidas:** `models/foodcheck_world.pt`, un modelo que ya "sabe" buscar nuestros 71 ingredientes sin volver a usar CLIP ni internet.
@@ -303,7 +303,7 @@ FoodCheck/
                     vocabulario     ─► prepare_model.py ─► foodcheck_world.pt
 
 [Cada uso]
- 1. Recepción ─► st.file_uploader recibe el archivo (Streamlit limita a 10 MB)
+ 1. Recepción ─► st.file_uploader recibe el archivo (Streamlit limita a 20 MB)
  2. Validación ─► validation.validate_image() ─► PIL.Image  |  ValidationError ─► st.error
  3. Procesamiento (visión) ─► detector.detect() ─► [Detection...]
                            ─► detector.draw_boxes() ─► imagen con recuadros
@@ -387,7 +387,7 @@ Si el usuario cambia el perfil o N, se repite **solo el paso 5**, sin volver a d
   - `backgroundColor = #FFFBF2`
   - `secondaryBackgroundColor = #EAF4E4`
   - `textColor = #1F2A1F`
-  - `server.maxUploadSize = 10`
+  - `server.maxUploadSize = 20`
   - Para las tarjetas y las píldoras se usa un bloque de CSS que se inyecta con `st.markdown`.
 - **Interacciones:**
   - Subir la foto dispara la validación y la detección (una vez por archivo).
@@ -505,7 +505,7 @@ Si el usuario cambia el perfil o N, se repite **solo el paso 5**, sin volver a d
   - Subir credenciales de Kaggle al repositorio.
   - Mostrar *tracebacks* con rutas internas.
 - **Validaciones:**
-  - **Doble límite de tamaño:** `server.maxUploadSize = 10` en Streamlit y la validación propia de 10 MB.
+  - **Doble límite de tamaño:** `server.maxUploadSize = 20` en Streamlit y la validación propia de 10 MB.
   - **Extensión:** solo jpg, jpeg o png.
   - **Apertura real con Pillow:** se rechaza lo que no sea una imagen, aunque tenga la extensión correcta.
   - **Entradas acotadas:** N y el perfil se eligen con controles de valores cerrados y además se validan en la lógica.
@@ -525,14 +525,14 @@ Si el usuario cambia el perfil o N, se repite **solo el paso 5**, sin volver a d
 | El formato real de `nutrition` o de otras columnas difiere de lo supuesto | Medio | Se revisa en la Fase 1. `build_dataset.py` valida las columnas y se detiene con un mensaje claro. Si cambia algo, se actualiza la especificación. |
 | Quedan muy pocas recetas tras el filtro (vocabulario estricto) | Medio | El resumen del script muestra cuántas quedan y por qué se descartaron. Si son menos de ~1 000, se amplían `SYNONYMS` o la despensa (cambio registrado según la sección 9 de la constitución). |
 | El grupo "preparables ya" sale vacío con frecuencia | Medio | Es el comportamiento esperado con pocos ingredientes. El grupo de adicionales lo compensa y para la demo se eligen fotos con 4 a 6 ingredientes. |
-| Detección lenta en CPU integrada (más de 15 s) | Medio | Modelo `s` (pequeño), imagen a 640 px (por defecto) y caché del modelo. Si aún es lento, se usa `imgsz` 480. |
+| Detección lenta en CPU integrada (más de 15 s) | Medio | Imagen a 640 px (por defecto) y caché del modelo. El modelo `l` tarda alrededor de 1 s por foto. Si aún es lento, se usa `imgsz` 480. |
 | Streamlit vuelve a ejecutar la detección en cada clic | Medio | La detección se guarda en `session_state` según el identificador del archivo. |
 | Poco tiempo (entrega al día siguiente) | Alto | Trabajo en paralelo por módulos (Fase 2) y orden de prioridad: núcleo → interfaz → estilo. El CSS decorativo es lo último. |
 | Trabajo en paralelo sin repositorio compartido | Medio | Recomendación: crear desde ya el repositorio **privado** en GitHub y hacerlo público al final. Si no, se integra por carpetas compartidas, con cada uno en sus propios archivos. |
 
 ## 14. Control de versiones
 
-- **Repositorio:** GitHub, `FoodCheck` (la URL se define al crearlo). Repositorio Git local desde la Fase 1.
+- **Repositorio:** https://github.com/Juanesserna/foodcheck. Repositorio Git local desde la Fase 1.
 - **Rama principal:** `main`.
 - **Estrategia de integración:** cada integrante trabaja en una rama `feature/<modulo>` (`feature/datos`, `feature/recomendador`, `feature/vision-ui`). Al terminar cada fase, se integra a `main` después de que `pytest` pase. Como cada uno toca archivos distintos, los conflictos deberían ser mínimos; `config.py` lo edita solo Juan, a pedido de los demás.
 - **Reglas para commits y revisiones:**
@@ -563,6 +563,12 @@ Si el usuario cambia el perfil o N, se repite **solo el paso 5**, sin volver a d
 | 2026-12-09 | Calcular faltantes con `R @ (1 − u)` y ordenar con similitud coseno | Es vectorizado (rápido), explicable y usa scikit-learn/numpy, que el equipo domina | David Muñoz García |
 | 2026-12-09 | Guardar listas en el CSV como texto separado por `\|` | Evita dependencias extra (por ejemplo, pyarrow para parquet) | Andrés Esteban Mesa |
 | 2026-12-09 | Mini-dataset ficticio solo en `tests/conftest.py` | Las pruebas son rápidas y reproducibles. No se usa en la app, así que no viola la regla de no inventar recetas | David Muñoz García |
+| 2026-12-09 | Revisar una lista de exclusiones (`EXCLUDED_TERMS`) antes de las reglas de normalización | Evita falsos positivos como "chicken broth" → pollo o "strawberry ice cream" → fresa, que el orden por longitud no resuelve | Equipo |
+| 2026-12-09 | Usar `yolov8l-worldv2` en lugar de `yolov8s-worldv2` | El pequeño confundía muchos alimentos con manzana: 9 de 29 aciertos frente a 20 del grande (T-32) | Los tres integrantes |
+| 2026-12-09 | Subir `server.maxUploadSize` de 10 a 20 MB (el máximo permitido sigue siendo 10 MB) | Con 10, Streamlit rechazaba antes y mostraba su error en inglés; así lo muestra la app en español (CP-03) | Juan Esteban Serna Grajales |
+
+---
+
 ## 17. Resultado esperado
 
 **Al finalizar**, la carpeta `FoodCheck/` contiene:

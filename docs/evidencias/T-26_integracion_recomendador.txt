@@ -1,0 +1,92 @@
+T-26 - Integración con el dataset real
+Carga y vectorización: 0.40 s
+Ingredientes: ['cheese', 'egg', 'onion', 'tomato']
+
+== Balanceado (0.067 s)
+  Preparables ya: 5
+    - cheddar tomato eggs (265 kcal, veg)
+    - fluffy golden frittata (239 kcal, veg)
+    - tomato and basil frittata (128 kcal, veg)
+    - too yummy to share scramble (191 kcal, veg)
+    - ziploc bag omelet eggs in a hurry (238 kcal, veg)
+  Faltan 1 o 2: 5
+    - allessio s frittata tomatoes and sweet peppers (215 kcal, veg) | falta: bell pepper
+    - bacon onion and tomato frittata (332 kcal, con carne) | falta: bacon
+    - baked mushroom omelette (112 kcal, veg) | falta: mushroom
+    - breakfast omelette ww (161 kcal, veg) | falta: garlic
+    - crustless tomato quiche (131 kcal, veg) | falta: milk
+
+== Saludable (0.046 s)
+  Preparables ya: 5
+    - tomato and basil frittata (128 kcal, veg)
+    - ziploc bag omelet eggs in a hurry (238 kcal, veg)
+    - no fat low calorie vegetarian omelette (52 kcal, veg)
+    - too yummy to share scramble (191 kcal, veg)
+    - fluffy golden frittata (239 kcal, veg)
+  Faltan 1 o 2: 5
+    - scrambled eggs with tomato cheddar and cilantro (123 kcal, veg) | falta: cilantro
+    - baked mushroom omelette (112 kcal, veg) | falta: mushroom
+    - crustless tomato quiche (131 kcal, veg) | falta: milk
+    - allessio s frittata tomatoes and sweet peppers (215 kcal, veg) | falta: bell pepper
+    - breakfast omelette ww (161 kcal, veg) | falta: garlic
+
+== Alto en proteína (0.042 s)
+  Preparables ya: 5
+    - cheddar tomato eggs (265 kcal, veg)
+    - ziploc bag omelet eggs in a hurry (238 kcal, veg)
+    - mock crab pate (652 kcal, veg)
+    - fluffy golden frittata (239 kcal, veg)
+    - too yummy to share scramble (191 kcal, veg)
+  Faltan 1 o 2: 5
+    - panama scramble (454 kcal, veg) | falta: butter
+    - bacon onion and tomato frittata (332 kcal, con carne) | falta: bacon
+    - breakfast omelette ww (161 kcal, veg) | falta: garlic
+    - felix s chile con queso (1958 kcal, veg) | falta: flour
+    - egg and tomato gratin (284 kcal, veg) | falta: garlic
+
+== Bajo en calorías (0.042 s)
+  Preparables ya: 5
+    - tomato and basil frittata (128 kcal, veg)
+    - too yummy to share scramble (191 kcal, veg)
+    - no fat low calorie vegetarian omelette (52 kcal, veg)
+    - ziploc bag omelet eggs in a hurry (238 kcal, veg)
+    - fluffy golden frittata (239 kcal, veg)
+  Faltan 1 o 2: 5
+    - baked mushroom omelette (112 kcal, veg) | falta: mushroom
+    - scrambled eggs with tomato cheddar and cilantro (123 kcal, veg) | falta: cilantro
+    - crustless tomato quiche (131 kcal, veg) | falta: milk
+    - breakfast omelette ww (161 kcal, veg) | falta: garlic
+    - allessio s frittata tomatoes and sweet peppers (215 kcal, veg) | falta: bell pepper
+
+== Vegetariano (0.034 s)
+  Preparables ya: 5
+    - cheddar tomato eggs (265 kcal, veg)
+    - fluffy golden frittata (239 kcal, veg)
+    - tomato and basil frittata (128 kcal, veg)
+    - too yummy to share scramble (191 kcal, veg)
+    - ziploc bag omelet eggs in a hurry (238 kcal, veg)
+  Faltan 1 o 2: 5
+    - allessio s frittata tomatoes and sweet peppers (215 kcal, veg) | falta: bell pepper
+    - baked mushroom omelette (112 kcal, veg) | falta: mushroom
+    - breakfast omelette ww (161 kcal, veg) | falta: garlic
+    - crustless tomato quiche (131 kcal, veg) | falta: milk
+    - egg and tomato gratin (284 kcal, veg) | falta: garlic
+
+== Antojo/Indulgente (0.042 s)
+  Preparables ya: 5
+    - feta stuffed cherry tomatoes (1381 kcal, veg)
+    - mock crab pate (652 kcal, veg)
+    - cheddar tomato eggs (265 kcal, veg)
+    - eggs with tomatoes avgha me tomatoes (527 kcal, veg)
+    - fluffy golden frittata (239 kcal, veg)
+  Faltan 1 o 2: 5
+    - panama scramble (454 kcal, veg) | falta: butter
+    - felix s chile con queso (1958 kcal, veg) | falta: flour
+    - egg and tomato gratin (284 kcal, veg) | falta: garlic
+    - don pablo queso dip (818 kcal, veg) | falta: butter
+    - bacon onion and tomato frittata (332 kcal, con carne) | falta: bacon
+
+Búsqueda más lenta: 0.067 s (límite: 2 s)
+
+Comprobación de CA-08 con 500 combinaciones aleatorias de 3 a 7 ingredientes:
+CA-08: 991 comparaciones, 0 incumplen

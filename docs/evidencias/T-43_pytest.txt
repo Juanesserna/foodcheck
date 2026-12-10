@@ -1,0 +1,112 @@
+T-43 - Suite completa de pruebas (Python 3.14.8)
+
+== pytest (unitarias)
+============================= test session starts =============================
+platform win32 -- Python 3.14.8, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Deadm\OneDrive\Documentos\python\FoodCheck\venv\Scripts\python.exe
+rootdir: C:\Users\Deadm\OneDrive\Documentos\python\FoodCheck
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 87 items / 4 deselected / 83 selected
+
+tests/test_ingredients.py::test_translates_between_english_and_spanish PASSED [  1%]
+tests/test_ingredients.py::test_every_ingredient_survives_round_trip PASSED [  2%]
+tests/test_ingredients.py::test_unknown_name_raises_clear_error[to_spanish] PASSED [  3%]
+tests/test_ingredients.py::test_unknown_name_raises_clear_error[to_english] PASSED [  4%]
+tests/test_ingredients.py::test_normalizes_free_text[eggs-egg] PASSED    [  6%]
+tests/test_ingredients.py::test_normalizes_free_text[2 large eggs-egg] PASSED [  7%]
+tests/test_ingredients.py::test_normalizes_free_text[ground beef-ground beef] PASSED [  8%]
+tests/test_ingredients.py::test_normalizes_free_text[bell pepper-bell pepper] PASSED [  9%]
+tests/test_ingredients.py::test_normalizes_free_text[black pepper-PANTRY] PASSED [ 10%]
+tests/test_ingredients.py::test_normalizes_free_text[garlic powder-PANTRY] PASSED [ 12%]
+tests/test_ingredients.py::test_normalizes_free_text[salt-PANTRY] PASSED [ 13%]
+tests/test_ingredients.py::test_normalizes_free_text[salt and pepper-PANTRY] PASSED [ 14%]
+tests/test_ingredients.py::test_normalizes_free_text[saffron-None] PASSED [ 15%]
+tests/test_ingredients.py::test_normalizes_free_text[saffron threads-None] PASSED [ 16%]
+tests/test_ingredients.py::test_normalizes_free_text[2 large boneless skinless chicken breasts-chicken] PASSED [ 18%]
+tests/test_ingredients.py::test_normalizes_free_text[sweet potatoes-sweet potato] PASSED [ 19%]
+tests/test_ingredients.py::test_normalizes_free_text[peanut butter-peanut butter] PASSED [ 20%]
+tests/test_ingredients.py::test_normalizes_free_text[  Cheddar   CHEESE -cheese] PASSED [ 21%]
+tests/test_ingredients.py::test_avoids_false_positives[chicken broth-None] PASSED [ 22%]
+tests/test_ingredients.py::test_avoids_false_positives[strawberry ice cream-None] PASSED [ 24%]
+tests/test_ingredients.py::test_avoids_false_positives[vanilla bean-None] PASSED [ 25%]
+tests/test_ingredients.py::test_avoids_false_positives[graham crackers-None] PASSED [ 26%]
+tests/test_ingredients.py::test_avoids_false_positives[hamburger buns-bread] PASSED [ 27%]
+tests/test_ingredients.py::test_avoids_false_positives[tuna in water-tuna] PASSED [ 28%]
+tests/test_ingredients.py::test_avoids_false_positives[coconut oil-PANTRY] PASSED [ 30%]
+tests/test_ingredients.py::test_avoids_false_positives[sugar snap peas-peas] PASSED [ 31%]
+tests/test_ingredients.py::test_meat_is_never_hidden[tuna in vegetable oil-tuna] PASSED [ 32%]
+tests/test_ingredients.py::test_meat_is_never_hidden[tuna in olive oil-tuna] PASSED [ 33%]
+tests/test_ingredients.py::test_meat_is_never_hidden[pepper bacon-bacon] PASSED [ 34%]
+tests/test_ingredients.py::test_meat_is_never_hidden[apple-smoked bacon-bacon] PASSED [ 36%]
+tests/test_ingredients.py::test_meat_is_never_hidden[honey-baked ham-ham] PASSED [ 37%]
+tests/test_ingredients.py::test_meat_is_never_hidden[pork and beans-pork] PASSED [ 38%]
+tests/test_ingredients.py::test_meat_is_never_hidden[honey roasted turkey breast-None] PASSED [ 39%]
+tests/test_ingredients.py::test_meat_is_never_hidden[anchovies packed in oil-None] PASSED [ 40%]
+tests/test_ingredients.py::test_meat_is_never_hidden[spaghetti sauce with meat-None] PASSED [ 42%]
+tests/test_ingredients.py::test_is_pantry PASSED                         [ 43%]
+tests/test_ingredients.py::test_synonyms_point_to_known_terms PASSED     [ 44%]
+tests/test_profiles.py::test_scores_are_between_zero_and_one PASSED      [ 45%]
+tests/test_profiles.py::test_scores_follow_percentiles PASSED            [ 46%]
+tests/test_profiles.py::test_most_protein_gets_high_protein_label PASSED [ 48%]
+tests/test_profiles.py::test_recipe_with_chicken_is_not_vegetarian PASSED [ 49%]
+tests/test_profiles.py::test_recipe_without_high_scores_is_balanced PASSED [ 50%]
+tests/test_profiles.py::test_get_profile_score PASSED                    [ 51%]
+tests/test_profiles.py::test_unknown_profile_raises PASSED               [ 53%]
+tests/test_recommender.py::test_matrix_has_one_row_per_recipe_and_one_column_per_ingredient PASSED [ 54%]
+tests/test_recommender.py::test_ready_only_contains_recipes_with_available_ingredients PASSED [ 55%]
+tests/test_recommender.py::test_almost_lists_the_missing_ingredients PASSED [ 56%]
+tests/test_recommender.py::test_three_missing_ingredients_are_excluded PASSED [ 57%]
+tests/test_recommender.py::test_pantry_does_not_count_as_missing PASSED  [ 59%]
+tests/test_recommender.py::test_each_group_respects_top_n PASSED         [ 60%]
+tests/test_recommender.py::test_default_top_n PASSED                     [ 61%]
+tests/test_recommender.py::test_vegetarian_profile_excludes_meat PASSED  [ 62%]
+tests/test_recommender.py::test_almost_is_sorted_by_missing_then_score PASSED [ 63%]
+tests/test_recommender.py::test_ready_is_sorted_by_score[Balanceado] PASSED [ 65%]
+tests/test_recommender.py::test_ready_is_sorted_by_score[Saludable] PASSED [ 66%]
+tests/test_recommender.py::test_ready_is_sorted_by_score[Alto en prote\xedna] PASSED [ 67%]
+tests/test_recommender.py::test_ready_is_sorted_by_score[Bajo en calor\xedas] PASSED [ 68%]
+tests/test_recommender.py::test_ready_is_sorted_by_score[Vegetariano] PASSED [ 69%]
+tests/test_recommender.py::test_ready_is_sorted_by_score[Antojo/Indulgente] PASSED [ 71%]
+tests/test_recommender.py::test_balanced_uses_only_similarity PASSED     [ 72%]
+tests/test_recommender.py::test_profile_score_weighs_in_the_ranking PASSED [ 73%]
+tests/test_recommender.py::test_low_calorie_first_dish_is_not_heavier_than_indulgent PASSED [ 74%]
+tests/test_recommender.py::test_missing_dataset_has_clear_message PASSED [ 75%]
+tests/test_recommender.py::test_load_recipes_restores_lists PASSED       [ 77%]
+tests/test_validation.py::test_accepts_valid_images[foto.jpg-JPEG] PASSED [ 78%]
+tests/test_validation.py::test_accepts_valid_images[foto.JPEG-JPEG] PASSED [ 79%]
+tests/test_validation.py::test_accepts_valid_images[foto.png-PNG] PASSED [ 80%]
+tests/test_validation.py::test_converts_transparent_png_to_rgb PASSED    [ 81%]
+tests/test_validation.py::test_rejects_gif PASSED                        [ 83%]
+tests/test_validation.py::test_rejects_gif_renamed_as_jpg PASSED         [ 84%]
+tests/test_validation.py::test_rejects_file_over_size_limit PASSED       [ 85%]
+tests/test_validation.py::test_rejects_corrupt_image[bytes al azar] PASSED [ 86%]
+tests/test_validation.py::test_rejects_corrupt_image[vac\xedo] PASSED    [ 87%]
+tests/test_validation.py::test_rejects_corrupt_image[cortada] PASSED     [ 89%]
+tests/test_validation.py::test_accepts_top_n_in_range[1] PASSED          [ 90%]
+tests/test_validation.py::test_accepts_top_n_in_range[5] PASSED          [ 91%]
+tests/test_validation.py::test_accepts_top_n_in_range[10] PASSED         [ 92%]
+tests/test_validation.py::test_rejects_top_n_out_of_range[0] PASSED      [ 93%]
+tests/test_validation.py::test_rejects_top_n_out_of_range[11] PASSED     [ 95%]
+tests/test_validation.py::test_rejects_top_n_out_of_range[-1] PASSED     [ 96%]
+tests/test_validation.py::test_rejects_top_n_out_of_range[2.5] PASSED    [ 97%]
+tests/test_validation.py::test_profiles PASSED                           [ 98%]
+tests/test_validation.py::test_requires_at_least_one_ingredient PASSED   [100%]
+
+====================== 83 passed, 4 deselected in 3.45s =======================
+
+== pytest -m slow (integración con el modelo real)
+============================= test session starts =============================
+platform win32 -- Python 3.14.8, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Deadm\OneDrive\Documentos\python\FoodCheck\venv\Scripts\python.exe
+rootdir: C:\Users\Deadm\OneDrive\Documentos\python\FoodCheck
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 87 items / 83 deselected / 4 selected
+
+tests/test_detector.py::test_detect_returns_valid_detections PASSED      [ 25%]
+tests/test_detector.py::test_unique_ingredients_has_no_duplicates PASSED [ 50%]
+tests/test_detector.py::test_draw_boxes_does_not_modify_the_original PASSED [ 75%]
+tests/test_detector.py::test_missing_model_has_clear_message PASSED      [100%]
+
+====================== 4 passed, 83 deselected in 6.92s =======================
