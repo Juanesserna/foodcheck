@@ -1,51 +1,52 @@
 # T-32 — Umbral de confianza y tiempos de detección
 
-Modelo `yolov8s-worldv2` con las 71 palabras del vocabulario, en CPU.
+Modelo `yolov8l-worldv2` con las 71 palabras del vocabulario, en CPU, imagen a 640 px.
 
 ## Elección del umbral
 
 | Umbral | Aciertos (de 29) | Detecciones falsas |
 |---|---|---|
-| 0.05 | 10 | 29 |
-| 0.10 | 9 | 25 |
-| 0.15 | 9 | 20 |
-| **0.20** | **9** | **17** |
-| 0.25 | 8 | 13 |
+| 0.15 | 20 | 18 |
+| 0.20 | 20 | 18 |
+| 0.25 | 20 | 17 |
+| **0.30** | **20** | **16** |
+| 0.35 | 20 | 16 |
+| 0.40 | 20 | 14 |
+| 0.45 | 17 | 13 |
+| 0.50 | 16 | 12 |
 
-Se elige **0.20**: conserva los aciertos de 0.15 y elimina 3 falsos.
+Se elige **0.30**. 0.40 tiene menos falsos, pero está al borde de la caída de aciertos y se
+ajustaría demasiado a estas pocas fotos. Para el usuario es más fácil quitar un ingrediente
+de más que notar uno que falta.
 
-## Resultado por foto (umbral 0.2)
+## Resultado por foto (umbral 0.30)
 
 | Foto | Ingredientes reales | Detectados bien | Detectados de más | Tiempo |
 |---|---|---|---|---|
-| `01_huevo_tomate_cebolla_queso` | cebolla, huevo, queso, tomate | — | manzana, pera | 0.24 s |
-| `02_pollo_papa_zanahoria_cebolla` | cebolla, papa, pollo, zanahoria | papa, zanahoria | batata, fresa, limón, manzana, pan | 0.22 s |
-| `03_banano_fresa_manzana_leche` | banano, fresa, leche, manzana | banano, fresa, manzana | pimentón | 0.22 s |
-| `04_pasta_tomate_ajo_queso` | ajo, pasta, queso, tomate | — | manzana, pan | 0.21 s |
-| `05_pan_jamon_queso_lechuga_tomate` | jamón, lechuga, pan, queso, tomate | pan | banano, brócoli, manzana | 0.20 s |
-| `06_brocoli_zanahoria_pimenton_champinon` | brócoli, champiñón, pimentón, zanahoria | brócoli, pimentón, zanahoria | ajo, arándanos, manzana | 0.22 s |
-| `07_aguacate_tomate_cebolla_limon` | aguacate, cebolla, limón, tomate | — | manzana | 0.24 s |
-| `08_sin_alimentos` | — | — | — | 0.21 s |
+| `01_huevo_tomate_cebolla_queso` | cebolla, huevo, queso, tomate | cebolla, huevo, tomate | mantequilla, manzana | 0.87 s |
+| `02_pollo_papa_zanahoria_cebolla` | cebolla, papa, pollo, zanahoria | cebolla, papa, zanahoria | ahuyama, batata | 0.97 s |
+| `03_banano_fresa_manzana_leche` | banano, fresa, leche, manzana | banano, fresa, manzana | pimentón, tomate | 1.29 s |
+| `04_pasta_tomate_ajo_queso` | ajo, pasta, queso, tomate | tomate | cebolla, mantequilla, manzana | 1.20 s |
+| `05_pan_jamon_queso_lechuga_tomate` | jamón, lechuga, pan, queso, tomate | pan, tomate | batata, brócoli, mantequilla, manzana | 1.00 s |
+| `06_brocoli_zanahoria_pimenton_champinon` | brócoli, champiñón, pimentón, zanahoria | brócoli, champiñón, pimentón, zanahoria | ajo, tomate | 0.80 s |
+| `07_aguacate_tomate_cebolla_limon` | aguacate, cebolla, limón, tomate | aguacate, cebolla, limón, tomate | manzana | 1.11 s |
+| `08_sin_alimentos` | — | — | — | 1.07 s |
 
-**Total:** 9 de 29 ingredientes detectados y 17 detecciones falsas.
-**Tiempos (CP-18):** la detección más lenta tardó 0.24 s (límite: 15 s).
+**Total:** 20 de 29 ingredientes detectados y 16 detecciones falsas.
+**Tiempos (CP-18):** la detección más lenta tardó 1.29 s (límite: 15 s). Cargar el
+modelo y hacer la primera detección tomó 4.2 s (límite: 60 s).
 
-## Limitación principal
+## Comparación de modelos
 
-El modelo pequeño confunde muchos alimentos redondos con manzana (huevos, tomates, limones,
-aguacates). Al quitar la palabra "apple", los tomates se reconocen bien, y el modelo guardado
-da lo mismo que uno preparado en memoria: es una limitación del modelo, no de la preparación.
-La corrección manual del usuario (RF-04) es indispensable.
+| Modelo | Umbral | Aciertos (de 29) | Falsos | Tiempo por foto |
+|---|---|---|---|---|
+| `yolov8s-worldv2` (anterior) | 0.20 | 9 | 17 | ~0.2 s |
+| `yolov8l-worldv2` (actual) | 0.30 | 20 | 16 | ~1 s |
 
-## Experimentos (no aplicados)
+## Limitaciones
 
-| Configuración | Umbral | Aciertos (de 29) | Falsos |
-|---|---|---|---|
-| Actual | 0.15 | 9 | 20 |
-| Palabras descriptivas ("red tomato", "garlic bulb"…) | 0.10 | 11 | 19 |
-| Descriptivas + 960 px | 0.20 | 12 | 14 |
-| Descriptivas + 960 px + sin recuadros duplicados, otra descripción de manzana | 0.20 | 11 | 10 |
+- Casi no reconoce queso, leche, pollo, jamón ni pasta.
+- Todavía agrega ingredientes que no están, sobre todo manzana y mantequilla.
+- Son solo 7 fotos con alimentos: es una indicación, no una medida de precisión.
 
-Usar palabras distintas a las del vocabulario cambia las clases del modelo (criterio de T-09),
-así que requiere aprobación (CONSTITUTION §9). Además se ajustaron con solo 7 fotos, por lo que
-con fotos nuevas la mejora puede ser menor.
+Por eso la corrección manual del usuario (RF-04) sigue siendo necesaria.

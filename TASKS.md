@@ -121,7 +121,7 @@
 ### T-09 — Preparar el modelo YOLO-World (`scripts/prepare_model.py`)
 
 - [x] **Objetivo:** generar un modelo que ya conoce los 71 ingredientes y no necesita internet.
-- **Evidencia:** `python scripts/prepare_model.py` creó `models/foodcheck_world.pt` (≈ 26 MB). Con la red bloqueada, sus 71 clases son idénticas al vocabulario y una predicción de prueba funciona sin cargar CLIP.
+- **Evidencia:** `python scripts/prepare_model.py` creó `models/foodcheck_world.pt` (≈ 90 MB, repetido con `yolov8l-worldv2`). Con la red bloqueada, sus 71 clases son idénticas al vocabulario y una predicción de prueba funciona sin cargar CLIP.
 - **Nota para T-29:** al importarse, `ultralytics` intenta comprobar si hay conexión (`one.one.one.one`, `dns.google`). El detector debe definir `YOLO_OFFLINE=True` antes de importarlo (RNF-02).
 - **Resultado esperado:**
   - Ejecutar `python scripts/prepare_model.py` crea `models/foodcheck_world.pt`.
@@ -354,7 +354,7 @@
 ### T-29 — Detección de ingredientes (`detector.py`)
 
 - [x] **Objetivo:** detectar ingredientes en una imagen con el modelo preparado.
-- **Evidencia:** sobre las 8 fotos de `samples/` con la red bloqueada: devuelve `Detection` con confianza ≥ 0.15, `unique_ingredients` no repite, la foto sin alimentos da lista vacía y hubo 0 intentos de conexión. La calidad de la detección se evalúa en T-32.
+- **Evidencia:** sobre las 8 fotos de `samples/` con la red bloqueada: devuelve `Detection` con confianza ≥ el umbral, `unique_ingredients` no repite, la foto sin alimentos da lista vacía y hubo 0 intentos de conexión. La calidad de la detección se evalúa en T-32.
 - **Resultado esperado:**
   - Existe la dataclass `Detection`.
   - `IngredientDetector` carga `foodcheck_world.pt` en CPU.
@@ -382,7 +382,7 @@
 ### T-32 — Ajuste del umbral y medición de tiempos
 
 - [x] **Objetivo:** elegir el umbral de confianza y comprobar el rendimiento.
-- **Evidencia:** `docs/evidencias/T-32_umbral_y_tiempos.md`. Umbral elegido: **0.20**; la detección más lenta tardó 0.24 s. **Limitación:** solo acierta 9 de 29 ingredientes (confunde muchos con manzana).
+- **Evidencia:** `docs/evidencias/T-32_umbral_y_tiempos.md` (repetida con `yolov8l-worldv2`). Umbral elegido: **0.30**; 20 de 29 ingredientes detectados; la detección más lenta tardó 1.29 s.
 - **Resultado esperado:**
   - `docs/evidencias/T-32_umbral_y_tiempos.md` registra, por cada foto, los ingredientes reales, los detectados y el tiempo de detección.
   - Se elige un umbral (inicial 0.15) y queda actualizado en `config.py`.

@@ -6,7 +6,7 @@
 | Campo | Valor |
 |---|---|
 | Proyecto | FoodCheck |
-| Versión | 1.0 |
+| Versión | 1.1 |
 | Responsable | Juan Esteban Serna Grajales (líder) · Andrés Esteban Mesa · David Muñoz García |
 | Fecha | 2026-12-09 |
 | Estado | Aprobada |
@@ -28,7 +28,7 @@ Cuando una regla de este documento entre en conflicto con otro documento (`PROJE
 |---|---|---|
 | Python 3.12 o superior | Lenguaje de todo el proyecto | Es el lenguaje que domina el equipo y el ecosistema estándar de ML. El equipo usa 3.14; la compatibilidad de PyTorch y Ultralytics se verifica al instalar y, si falla, se usa 3.12 en un entorno virtual. |
 | Entorno virtual (`venv`) + `requirements.txt` | Aislar y fijar las dependencias | Permite que cualquier integrante reproduzca el proyecto con las mismas versiones. |
-| Ultralytics **YOLO-World** (modelo preentrenado `yolov8s-worldv2`) | Detección de ingredientes en la foto (Etapa 1) | Es un detector de *vocabulario abierto*: reconoce objetos a partir de una lista de palabras sin necesidad de entrenarlo. Detecta varios ingredientes por foto y funciona en CPU. |
+| Ultralytics **YOLO-World** (modelo preentrenado `yolov8l-worldv2`) | Detección de ingredientes en la foto (Etapa 1) | Es un detector de *vocabulario abierto*: reconoce objetos a partir de una lista de palabras sin necesidad de entrenarlo. Detecta varios ingredientes por foto y funciona en CPU. |
 | PyTorch (CPU) | Motor que ejecuta YOLO-World | Ultralytics lo instala como dependencia. No se requiere GPU. |
 | pandas | Carga, limpieza y filtrado del dataset de recetas | El equipo ya lo conoce y es el estándar para datos tabulares. |
 | scikit-learn | Motor de recomendación (Etapa 2): vectorización de ingredientes (`MultiLabelBinarizer`) y similitud (`cosine_similarity`) | El equipo ya lo conoce y permite un enfoque explicable de *recomendación basada en contenido*. |
@@ -125,6 +125,7 @@ El proyecto **NO** debe:
 | Fecha | Regla modificada | Justificación | Aprobó |
 |---|---|---|---|
 | 2026-12-09 | Versión inicial | Creación de la constitución | Juan Esteban Serna Grajales |
+| 2026-12-09 | §2: el modelo pasa de `yolov8s-worldv2` a `yolov8l-worldv2` (versión 1.1) | En las fotos de prueba reconoce 20 de 29 ingredientes frente a 9 del pequeño, y sigue muy por debajo del límite de 15 s | Los tres integrantes |
 
 ## 10. Checklist de aprobación
 

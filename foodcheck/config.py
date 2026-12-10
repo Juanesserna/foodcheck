@@ -11,7 +11,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 RAW_RECIPES_PATH = BASE_DIR / "data" / "raw" / "RAW_recipes.csv"
 PROCESSED_RECIPES_PATH = BASE_DIR / "data" / "processed" / "recipes_clean.csv"
-BASE_MODEL_PATH = BASE_DIR / "models" / "yolov8s-worldv2.pt"
+BASE_MODEL_PATH = BASE_DIR / "models" / "yolov8l-worldv2.pt"
 MODEL_PATH = BASE_DIR / "models" / "foodcheck_world.pt"
 
 # --- Validación de imagen (RF-02) ---
@@ -31,8 +31,9 @@ PROFILE_WEIGHT = 0.3
 
 # --- Detección (RN-08) ---
 # Confianza mínima: qué tan seguro debe estar el modelo para aceptar una detección.
-# Ajustado con las fotos de samples/ (T-32): frente a 0.15, mismos aciertos y menos falsos.
-CONFIDENCE_THRESHOLD = 0.20
+# Ajustado con las fotos de samples/ (T-32): hasta 0.40 no se pierden aciertos y desde 0.45 sí;
+# 0.30 deja margen para fotos nuevas.
+CONFIDENCE_THRESHOLD = 0.30
 
 # --- Etiquetas de perfil (RN-06) ---
 LABEL_THRESHOLD = 0.7

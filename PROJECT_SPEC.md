@@ -6,7 +6,7 @@
 | Campo | Valor |
 |---|---|
 | Proyecto | FoodCheck |
-| Versión | 1.0 |
+| Versión | 1.1 |
 | Responsable | Juan Esteban Serna Grajales (líder) · Andrés Esteban Mesa · David Muñoz García |
 | Fecha | 2026-12-09 |
 | Estado | Aprobado |
@@ -170,7 +170,7 @@ Desarrollar una aplicación web local que, a partir de una fotografía de alimen
 | Tecnología | Función | Obligatoria |
 |---|---|---|
 | Python 3.12+ | Lenguaje del proyecto | Sí |
-| Ultralytics (YOLO-World `yolov8s-worldv2`) | Detección de ingredientes en la imagen | Sí |
+| Ultralytics (YOLO-World `yolov8l-worldv2`) | Detección de ingredientes en la imagen | Sí |
 | PyTorch (CPU) | Ejecutar el modelo de visión | Sí |
 | pandas | Limpieza y manejo del dataset de recetas | Sí |
 | NumPy | Cálculos numéricos | Sí |
@@ -520,6 +520,7 @@ Cada plato viene en una tarjeta con sus etiquetas de perfil, ingredientes, nutri
 | Versión | Fecha | Modificación | Responsable |
 |---|---|---|---|
 | 1.0 | 2026-12-09 | Especificación inicial | Juan Esteban Serna Grajales |
+| 1.1 | 2026-12-09 | §7: modelo `yolov8l-worldv2` en lugar de `yolov8s-worldv2`, por su mejor detección | Los tres integrantes |
 
 ---
 
