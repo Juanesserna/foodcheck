@@ -1,8 +1,23 @@
 """Funciones de dibujo de la interfaz. Solo presentan datos: no calculan nada."""
 
+from html import escape
+
 import streamlit as st
 
 from foodcheck import config
+from foodcheck.ingredients import to_spanish
+from foodcheck.recommender import Recommendation
+
+# (columna del dataset, nombre visible). Salvo las calorías, vienen en % del valor diario.
+NUTRIENTS = (
+    ("calories", "Calorías"),
+    ("protein", "Proteína"),
+    ("total_fat", "Grasa total"),
+    ("saturated_fat", "Grasa saturada"),
+    ("carbohydrates", "Carbohidratos"),
+    ("sugar", "Azúcar"),
+    ("sodium", "Sodio"),
+)
 
 
 def render_sidebar() -> tuple[str, int]:
@@ -59,3 +74,45 @@ def render_ingredient_editor() -> tuple[list[str], bool]:
     )
     pressed = st.button("Buscar platos", type="primary")
     return selected, pressed
+
+
+def _ingredient_chips(recipe: dict, missing: list[str]) -> str:
+    chips = []
+    for name in recipe["ingredients"]:
+        label = escape(to_spanish(name))
+        if name in missing:
+            # El texto "Falta:" acompaña al color para que no dependa solo de él.
+            chips.append(f'<span class="fc-chip fc-missing">Falta: {label}</span>')
+        else:
+            chips.append(f'<span class="fc-chip fc-have">{label}</span>')
+    return "".join(chips)
+
+
+def _nutrient_grid(recipe: dict) -> str:
+    cells = []
+    for column, label in NUTRIENTS:
+        unit = " kcal" if column == "calories" else "% VD"
+        value = f"{recipe[column]:.0f}{unit}"
+        cells.append(f'<div class="fc-nutrient"><span>{label}</span><strong>{value}</strong></div>')
+    return "".join(cells)
+
+
+def render_recipe_card(item: Recommendation) -> None:
+    """Dibuja la tarjeta de un plato. No muestra ningún puntaje de coincidencia."""
+    recipe = item.recipe
+    name = recipe["name"][:1].upper() + recipe["name"][1:]
+    labels = "".join(f'<span class="fc-pill">{escape(l)}</span>' for l in recipe["profile_labels"])
+    with st.container(border=True, key=f"card_{item.group}_{recipe['id']}"):
+        st.html(
+            f'<h4 class="fc-name">{escape(name)}</h4>'
+            f"<div>{labels}</div>"
+            f'<p class="fc-time">⏱ {int(recipe["minutes"])} min</p>'
+            f'<p class="fc-title">Ingredientes</p>'
+            f"<div>{_ingredient_chips(recipe, item.missing)}</div>"
+            f'<p class="fc-title">Nutrientes aproximados por porción</p>'
+            f'<div class="fc-nutrients">{_nutrient_grid(recipe)}</div>'
+            '<p class="fc-note">VD: valor diario recomendado.</p>'
+        )
+        with st.expander("Ver pasos"):
+            steps = "".join(f"<li>{escape(step)}</li>" for step in recipe["steps"])
+            st.html(f"<ol>{steps}</ol>")

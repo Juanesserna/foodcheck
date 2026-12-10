@@ -461,7 +461,8 @@
 
 ### T-39 — Tarjeta de plato (`render_recipe_card`)
 
-- [ ] **Objetivo:** mostrar el detalle de cada plato.
+- [x] **Objetivo:** mostrar el detalle de cada plato.
+- **Evidencia:** la tarjeta incluye nombre, etiquetas, ingredientes en español con "Falta: …", 7 nutrientes con unidades, "⏱ X min" y pasos numerados desplegables; no muestra puntaje. Los únicos porcentajes son los de valor diario de los nutrientes (`PLAN.md` §9).
 - **Resultado esperado:** la tarjeta muestra:
   - Nombre.
   - Etiquetas de perfil.
