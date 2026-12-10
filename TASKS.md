@@ -498,7 +498,8 @@
 
 ### T-42 — Flujo completo de punta a punta
 
-- [ ] **Objetivo:** verificar que todo funciona junto.
+- [x] **Objetivo:** verificar que todo funciona junto.
+- **Evidencia:** en un navegador real, las fotos 01, 06 y 07 con los 6 perfiles (18 combinaciones) muestran resultados sin excepciones. El flujo requiere 2 acciones: subir la foto y buscar. Capturas en `docs/evidencias/T-42_*.png`.
 - **Resultado esperado:**
   - Con 3 fotos de `samples/` y los 6 perfiles, el flujo subir → corregir → buscar funciona sin errores ni *tracebacks*.
   - No hay más de 3 acciones obligatorias (RNF-03).
