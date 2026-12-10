@@ -10,3 +10,6 @@ models/*.pt
 # Credenciales
 kaggle.json
 .env
+
+# Configuración local de Claude Code
+.claude/
