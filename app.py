@@ -8,8 +8,15 @@ import logging
 import streamlit as st
 
 from foodcheck import ui_components
-from foodcheck.detector import IngredientDetector, ModelNotFoundError
+from foodcheck.detector import (
+    IngredientDetector,
+    ModelNotFoundError,
+    draw_boxes,
+    unique_ingredients,
+)
+from foodcheck.ingredients import to_spanish
 from foodcheck.recommender import DatasetNotFoundError, RecipeRecommender, load_recipes
+from foodcheck.validation import ValidationError, validate_image
 
 logger = logging.getLogger("foodcheck")
 
@@ -17,6 +24,10 @@ UNEXPECTED_ERROR_MESSAGE = "Ocurrió un error inesperado. Recarga la página e i
 MODEL_ERROR_MESSAGE = (
     "No se pudo cargar el modelo de detección. Verifica la instalación. "
     "Mientras tanto, puedes agregar los ingredientes a mano."
+)
+DETECTION_ERROR_MESSAGE = "No se pudo analizar la foto. Agrega los ingredientes a mano."
+NOTHING_DETECTED_MESSAGE = (
+    "No reconocimos ingredientes en la foto. Agrégalos manualmente en la lista."
 )
 
 
@@ -60,12 +71,64 @@ def load_resources() -> tuple[IngredientDetector | None, RecipeRecommender | Non
     return detector, recommender
 
 
+def analyze_photo(uploaded, detector: IngredientDetector | None) -> dict:
+    """Valida la foto y detecta sus ingredientes. Todo queda en memoria."""
+    try:
+        image = validate_image(uploaded)
+    except ValidationError as error:
+        return {"error": str(error)}
+
+    analysis = {"image": image, "boxed": None, "found": [], "notice": None}
+    if detector is None:
+        return analysis
+    try:
+        with st.spinner("Buscando ingredientes en la foto…"):
+            detections = detector.detect(image)
+        analysis["boxed"] = draw_boxes(image, detections)
+        analysis["found"] = [to_spanish(name) for name in unique_ingredients(detections)]
+        if not detections:
+            analysis["notice"] = NOTHING_DETECTED_MESSAGE
+    except Exception:
+        logger.exception("Falló la detección")
+        analysis["notice"] = DETECTION_ERROR_MESSAGE
+    return analysis
+
+
+def update_photo_state(uploaded, detector: IngredientDetector | None) -> None:
+    """Analiza la foto solo cuando cambia.
+
+    Streamlit vuelve a ejecutar todo el script con cada clic; sin esto, cada clic repetiría
+    la detección y borraría las correcciones del usuario.
+    """
+    file_id = uploaded.file_id if uploaded else None
+    if file_id == st.session_state.get("file_id"):
+        return
+    st.session_state.file_id = file_id
+    st.session_state.analysis = analyze_photo(uploaded, detector) if uploaded else None
+    analysis = st.session_state.analysis or {}
+    st.session_state.ingredients = analysis.get("found", [])
+    st.session_state.searched = None
+
+
 def main() -> None:
     """Dibuja la página."""
     st.set_page_config(page_title="FoodCheck", page_icon="🥗", layout="wide")
     ui_components.render_sidebar()
     st.title("¿Qué puedo cocinar hoy?")
-    load_resources()
+    detector, _ = load_resources()
+
+    uploaded = ui_components.render_upload()
+    update_photo_state(uploaded, detector)
+
+    analysis = st.session_state.get("analysis")
+    if analysis is None:
+        return
+    if "error" in analysis:
+        st.error(analysis["error"])
+        return
+    ui_components.render_photo(analysis["image"], analysis["boxed"])
+    if analysis["notice"]:
+        st.warning(analysis["notice"])
 
 
 main()

@@ -437,7 +437,9 @@
 
 ### T-37 — Subir foto, validar y detectar (`app.py`)
 
-- [ ] **Objetivo:** implementar los pasos 1 a 3 del flujo.
+- [x] **Objetivo:** implementar los pasos 1 a 3 del flujo.
+- **Evidencia:** en un navegador real: foto válida muestra original y recuadros; GIF y archivo dañado muestran su mensaje sin detección; la foto sin alimentos muestra "No reconocimos ingredientes…". La detección se guarda en `session_state` por archivo.
+- **Pendiente:** con más de 10 MB, el límite de Streamlit actúa primero y muestra su mensaje en inglés (CP-03).
 - **Resultado esperado:**
   - Al subir una imagen válida, se ven la foto original y la foto con recuadros.
   - La detección se ejecuta **solo una vez por archivo**, porque se guarda en `session_state`.

@@ -29,3 +29,20 @@ def render_sidebar() -> tuple[str, int]:
             icon="⚠️",
         )
     return profile, top_n
+
+
+def render_upload():
+    """Dibuja el control de carga y devuelve el archivo elegido (o None)."""
+    # No se filtra por tipo aquí para que el mensaje de formato inválido salga en español.
+    return st.file_uploader(
+        f"Sube una foto de tus alimentos (JPG, JPEG o PNG, máximo {config.MAX_IMAGE_MB} MB)",
+        key="photo",
+    )
+
+
+def render_photo(image, boxed) -> None:
+    """Muestra la foto original y, si hubo detección, la foto con recuadros."""
+    original_column, boxed_column = st.columns(2)
+    original_column.image(image, caption="Tu foto", width="stretch")
+    if boxed is not None:
+        boxed_column.image(boxed, caption="Ingredientes detectados", width="stretch")
