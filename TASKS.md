@@ -404,7 +404,8 @@
 
 ### T-34 — Tema visual (`.streamlit/config.toml`)
 
-- [ ] **Objetivo:** aplicar la paleta y el límite de subida.
+- [x] **Objetivo:** aplicar la paleta y el límite de subida.
+- **Evidencia:** en el navegador, fondo `rgb(255,251,242)` y texto `rgb(31,42,31)`; `maxUploadSize = 10`. Se desactivó `gatherUsageStats` (RNF-02) y la app solo escucha en `localhost`.
 - **Resultado esperado:**
   - Con `streamlit run app.py` (con un `app.py` mínimo), la app se ve con verde `#2E7D32`, fondo crema `#FFFBF2`, fondo secundario `#EAF4E4` y texto `#1F2A1F`.
   - `server.maxUploadSize = 10`.

@@ -1,0 +1,23 @@
+# Tema "fresco" de FoodCheck (PROJECT_SPEC §13)
+[theme]
+base = "light"
+primaryColor = "#2E7D32"
+backgroundColor = "#FFFBF2"
+secondaryBackgroundColor = "#EAF4E4"
+textColor = "#1F2A1F"
+font = "sans-serif"
+
+[server]
+# Límite de subida en MB
+maxUploadSize = 10
+# Solo se puede abrir desde este computador, no desde otros de la red
+address = "localhost"
+
+[browser]
+# Streamlit envía estadísticas de uso por internet si no se desactiva (RNF-02)
+gatherUsageStats = false
+
+[client]
+# Un error nunca muestra el traceback en la página
+showErrorDetails = "none"
+toolbarMode = "minimal"
