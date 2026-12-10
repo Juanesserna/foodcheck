@@ -50,6 +50,9 @@ CARD_STYLES = """
 .fc-nutrient { background: #FFFBF2; border-radius: 8px; padding: 0.3rem 0.6rem; }
 .fc-nutrient span { display: block; font-size: 0.75rem; color: #4A574A; }
 .fc-note { margin: 0.35rem 0 0; font-size: 0.75rem; color: #4A574A; }
+/* Streamlit escribe "20MB per file" (su límite técnico); el límite real de 10 MB ya está
+   en la etiqueta del control, así que se oculta para no confundir al usuario. */
+[data-testid="stFileUploaderDropzoneInstructions"] { display: none; }
 </style>
 """
 

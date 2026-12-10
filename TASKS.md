@@ -573,7 +573,8 @@
 
 ### T-48 👤 — Publicar en GitHub
 
-- [ ] **Objetivo:** subir el proyecto terminado al repositorio del equipo.
+- [x] **Objetivo:** subir el proyecto terminado al repositorio del equipo.
+- **Evidencia:** https://github.com/Juanesserna/foodcheck, fusionado en `main` con el PR #1. No contiene `data/raw/`, `models/*.pt`, `venv/` ni credenciales. La URL está en `PLAN.md` §14.
 - **Resultado esperado:**
   - El repositorio `FoodCheck` en GitHub contiene el código, los documentos, las pruebas y las evidencias.
   - **No** contiene `data/raw/`, `models/*.pt`, `venv/` ni credenciales.
