@@ -513,7 +513,8 @@
 
 ### T-43 — Ejecutar toda la suite de pruebas
 
-- [ ] **Objetivo:** confirmar que todas las pruebas automáticas pasan.
+- [x] **Objetivo:** confirmar que todas las pruebas automáticas pasan.
+- **Evidencia:** `docs/evidencias/T-43_pytest.txt`: 83 unitarias y 4 de integración pasan (87 de 87).
 - **Resultado esperado:**
   - `pytest` (unitarias) y `pytest -m slow` (integración) pasan al 100 %.
   - La salida se guarda en `docs/evidencias/T-43_pytest.txt`.
