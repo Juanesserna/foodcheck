@@ -19,6 +19,45 @@ NUTRIENTS = (
     ("sodium", "Sodio"),
 )
 
+CARD_STYLES = """
+<style>
+[class*="st-key-card_"] {
+    background: #FFFFFF;
+    border: 1px solid #CFE3C8;
+    border-top: 5px solid #F57C00;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(31, 42, 31, 0.08);
+}
+.fc-name { margin: 0 0 0.5rem; padding: 0; font-size: 1.15rem; color: #1F2A1F; }
+.fc-pill, .fc-chip {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 0.15rem 0.7rem;
+    margin: 0 0.3rem 0.35rem 0;
+    font-size: 0.85rem;
+}
+.fc-pill { background: #2E7D32; color: #FFFFFF; font-weight: 600; }
+.fc-have { background: #EAF4E4; color: #1B5E20; border: 1px solid #2E7D32; }
+/* Texto oscuro sobre naranja: con blanco el contraste no alcanza. */
+.fc-missing { background: #F57C00; color: #1F2A1F; border: 1px solid #F57C00; font-weight: 600; }
+.fc-time { margin: 0.2rem 0 0.6rem; }
+.fc-title { margin: 0.5rem 0 0.35rem; font-weight: 600; }
+.fc-nutrients {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+    gap: 0.4rem;
+}
+.fc-nutrient { background: #FFFBF2; border-radius: 8px; padding: 0.3rem 0.6rem; }
+.fc-nutrient span { display: block; font-size: 0.75rem; color: #4A574A; }
+.fc-note { margin: 0.35rem 0 0; font-size: 0.75rem; color: #4A574A; }
+</style>
+"""
+
+
+def inject_styles() -> None:
+    """Agrega el CSS de las tarjetas y las etiquetas."""
+    st.html(CARD_STYLES)
+
 
 def render_sidebar() -> tuple[str, int]:
     """Dibuja la barra lateral y devuelve el perfil y el número de platos elegidos."""

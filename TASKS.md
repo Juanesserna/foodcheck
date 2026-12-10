@@ -488,7 +488,8 @@
 
 ### T-41 — Estilos de tarjetas (CSS)
 
-- [ ] **Objetivo:** darle identidad visual a las tarjetas.
+- [x] **Objetivo:** darle identidad visual a las tarjetas.
+- **Evidencia:** captura en navegador: tarjetas redondeadas con acento naranja, etiquetas en píldora, ingredientes en verde y faltantes en naranja `#F57C00` con el texto "Falta: …" (texto oscuro para mantener el contraste).
 - **Resultado esperado:**
   - Las tarjetas tienen borde redondeado, etiquetas en forma de "píldora", ingredientes disponibles en verde y faltantes en naranja `#F57C00` (con texto, no solo color).
   - El texto se lee bien sobre el fondo crema.

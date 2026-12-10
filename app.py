@@ -150,6 +150,7 @@ def show_results(recommender: RecipeRecommender | None, profile: str, top_n: int
 def main() -> None:
     """Dibuja la página."""
     st.set_page_config(page_title="FoodCheck", page_icon="🥗", layout="wide")
+    ui_components.inject_styles()
     profile, top_n = ui_components.render_sidebar()
     st.title("¿Qué puedo cocinar hoy?")
     detector, recommender = load_resources()
