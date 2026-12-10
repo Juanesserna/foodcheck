@@ -532,7 +532,7 @@ Si el usuario cambia el perfil o N, se repite **solo el paso 5**, sin volver a d
 
 ## 14. Control de versiones
 
-- **Repositorio:** GitHub, `FoodCheck` (la URL se define al crearlo). Repositorio Git local desde la Fase 1.
+- **Repositorio:** https://github.com/Juanesserna/foodcheck. Repositorio Git local desde la Fase 1.
 - **Rama principal:** `main`.
 - **Estrategia de integración:** cada integrante trabaja en una rama `feature/<modulo>` (`feature/datos`, `feature/recomendador`, `feature/vision-ui`). Al terminar cada fase, se integra a `main` después de que `pytest` pase. Como cada uno toca archivos distintos, los conflictos deberían ser mínimos; `config.py` lo edita solo Juan, a pedido de los demás.
 - **Reglas para commits y revisiones:**
