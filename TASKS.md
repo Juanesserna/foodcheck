@@ -546,7 +546,8 @@
 
 ### T-46 — README del proyecto
 
-- [ ] **Objetivo:** documentar cómo instalar, preparar y usar FoodCheck.
+- [x] **Objetivo:** documentar cómo instalar, preparar y usar FoodCheck.
+- **Evidencia:** `README.md` incluye descripción y pipeline, instalación, preparación, ejecución y pruebas, créditos (Food.com/Kaggle y Ultralytics AGPL-3.0), limitaciones e integrantes. No se probó la instalación en un computador limpio.
 - **Resultado esperado:** `README.md` contiene:
   - Descripción y funcionamiento del pipeline.
   - Requisitos e instalación (`venv` + `requirements.txt`).
