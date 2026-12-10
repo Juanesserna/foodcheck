@@ -373,7 +373,8 @@
 
 ### T-31 👤 — Fotos de prueba
 
-- [ ] **Objetivo:** tener imágenes reales para ajustar y demostrar el detector.
+- [x] **Objetivo:** tener imágenes reales para ajustar y demostrar el detector.
+- **Evidencia:** `samples/` tiene 8 fotos: 7 con alimentos separados y 1 sin alimentos (`08_sin_alimentos.jpeg`).
 - **Resultado esperado:** `samples/` contiene entre 5 y 10 fotos propias (JPG o PNG) con buena luz y entre 3 y 6 alimentos enteros y separados. Incluye una foto sin alimentos para CP-06.
 - **Requisito relacionado:** RN-08 · CP-05, CP-06, CP-18.
 - **Depende de:** —
